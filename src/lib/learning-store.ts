@@ -21,7 +21,6 @@ export interface LearningState {
   favoriteFormulas: string[];
   favoriteLessons: string[];
   favoriteDocs: string[];
-  solvedVdcIds: string[];
   /** Mã các câu hỏi trong ngân hàng bài tập được đánh dấu để xem lại. */
   savedQuestions: string[];
   notes: Record<string, StudyNote>;
@@ -49,7 +48,6 @@ function getDefaultState(): LearningState {
     favoriteFormulas: [],
     favoriteLessons: [],
     favoriteDocs: [],
-    solvedVdcIds: [],
     savedQuestions: [],
     notes: {},
     preferences: getDefaultPreferences(),
@@ -75,7 +73,6 @@ function readStorage(): LearningState {
       favoriteFormulas: Array.isArray(parsed.favoriteFormulas) ? parsed.favoriteFormulas : [],
       favoriteLessons: Array.isArray(parsed.favoriteLessons) ? parsed.favoriteLessons : [],
       favoriteDocs: Array.isArray(parsed.favoriteDocs) ? parsed.favoriteDocs : [],
-      solvedVdcIds: Array.isArray(parsed.solvedVdcIds) ? parsed.solvedVdcIds : [],
       savedQuestions: Array.isArray(parsed.savedQuestions) ? parsed.savedQuestions : [],
       notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
       preferences:
@@ -119,6 +116,11 @@ function writeStorage(next: LearningState): void {
   });
 }
 
+/** Trạng thái rỗng, an toàn cho SSR và lần render đầu trước khi đọc localStorage. */
+export function getDefaultLearningState(): LearningState {
+  return getDefaultState();
+}
+
 export function getLearningState(): LearningState {
   if (!cachedState) {
     cachedState = readStorage();
@@ -160,16 +162,6 @@ export function markLabCompleted(labId: string): LearningState {
   const next: LearningState = {
     ...cur,
     completedLabs: addUnique(cur.completedLabs, labId, 100),
-  };
-  writeStorage(next);
-  return next;
-}
-
-export function markVdcSolved(problemId: string): LearningState {
-  const cur = getLearningState();
-  const next: LearningState = {
-    ...cur,
-    solvedVdcIds: addUnique(cur.solvedVdcIds, problemId, 100),
   };
   writeStorage(next);
   return next;
@@ -275,7 +267,6 @@ const LIST_KEYS = [
   "favoriteFormulas",
   "favoriteLessons",
   "favoriteDocs",
-  "solvedVdcIds",
   "savedQuestions",
 ] as const;
 

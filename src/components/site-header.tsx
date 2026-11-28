@@ -12,18 +12,36 @@ import {
   ArrowRight,
   Menu,
   X,
-  History,
   Award,
   Sliders,
   Calculator,
   Search,
   BookMarked,
   ListChecks,
+  Home,
+  FlaskConical,
+  FolderOpen,
+  ChevronRight,
 } from "lucide-react";
 
 interface SiteHeaderProps {
   currentPath?: string;
 }
+
+const PRIMARY_NAV = [
+  { href: "/", label: "Trang chủ", icon: Home },
+  { href: "/mo-phong", label: "Phòng Lab", icon: FlaskConical },
+  { href: "/bai-hoc", label: "Bài học", icon: BookOpen },
+  { href: "/luyen-tap", label: "Luyện tập", icon: ListChecks },
+  { href: "/thanh-tich", label: "Thành tích", icon: Award },
+  { href: "/tai-lieu", label: "Tài liệu", icon: FolderOpen },
+] as const;
+
+const SECONDARY_NAV = [
+  { href: "/thi-nghiem-kinh-dien", label: "Thí nghiệm kinh điển", icon: Compass },
+  { href: "/thiet-ke-thi-nghiem", label: "Thiết kế thí nghiệm", icon: Sliders },
+  { href: "/cong-thuc", label: "Sổ tay công thức", icon: Calculator },
+] as const;
 
 export function SiteHeader({ currentPath }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -43,157 +61,187 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const navLinks = [
-    { href: "/", label: "Trang chủ", icon: null },
-    { href: "/mo-phong", label: "Phòng Lab", icon: Compass },
-    { href: "/thi-nghiem-kinh-dien", label: "Kinh điển (CE)", icon: History },
-    { href: "/vdc", label: "Thử thách VDC", icon: Award },
-    { href: "/luyen-tap", label: "Luyện tập", icon: ListChecks },
-    { href: "/thiet-ke-thi-nghiem", label: "Thiết kế Lab", icon: Sliders },
-    { href: "/cong-thuc", label: "Công thức", icon: Calculator },
-    { href: "/tai-lieu", label: "Tài liệu", icon: BookOpen },
-  ];
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [routerPath]);
+
+  const isActive = (href: string) =>
+    href === "/" ? activePath === "/" : activePath === href || activePath.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#153325] dark:border-[#12261C] bg-[#091A13] dark:bg-[#06120D] text-[#EDF5ED] backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
-        {/* Brand Logo & Name */}
-        <div className="flex min-w-0 items-center gap-4 lg:gap-6">
-          <Link
-            to="/"
-            className="flex min-w-0 items-center gap-2 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38A875] rounded-lg p-0.5 sm:shrink-0"
-            title="Trường THPT Tam Giang — Về trang chủ"
-          >
-            <Logo size="md" />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Điều hướng chính">
-            {navLinks.map((item) => {
-              const isActive = activePath === item.href;
-              const Icon = item.icon;
-              return (
+    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-header-bg text-foreground backdrop-blur-xl">
+      {/* Thin lab status strip */}
+      <div className="hidden border-b border-border/60 bg-secondary/60 text-[11px] text-muted-foreground lg:block">
+        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <p className="flex items-center gap-2 font-mono tracking-wide">
+            <span className="inline-flex size-1.5 rounded-full bg-[#17a67e]" aria-hidden="true" />
+            PHÒNG THÍ NGHIỆM VẬT LÝ SỐ · TRƯỜNG THPT TAM GIANG
+          </p>
+          <div className="flex items-center gap-4">
+            <span className="hidden xl:inline">Mở cửa tự do — không cần đăng nhập</span>
+            <nav aria-label="Liên kết phụ" className="flex items-center gap-3">
+              {SECONDARY_NAV.slice(0, 2).map((item) => (
                 <Link
                   key={item.href}
                   to={item.href}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    isActive
-                      ? "bg-[#16845A]/25 text-[#C8ED78] font-semibold"
-                      : "text-[#EDF5ED]/80 hover:bg-white/5 hover:text-white"
-                  }`}
+                  className="transition-colors hover:text-primary"
                 >
-                  {Icon && <Icon className="size-3.5 opacity-70" />}
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
-              );
-            })}
-          </nav>
+              ))}
+            </nav>
+          </div>
         </div>
+      </div>
 
-        {/* Right utilities: Search + Notebook + Audio + Theme Toggle + Lab CTA */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link
+          to="/"
+          className="flex min-w-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          title="Trường THPT Tam Giang — Về trang chủ"
+        >
+          <Logo size="md" showTagline />
+        </Link>
+
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Điều hướng chính">
+          {PRIMARY_NAV.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                to={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-medium transition-colors ${
+                  active
+                    ? "bg-primary/10 font-semibold text-primary"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                <Icon className="size-3.5 opacity-80" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex h-8.5 items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 text-xs text-[#EDF5ED]/85 hover:bg-white/10 hover:text-white transition-colors whitespace-nowrap shrink-0"
+            className="flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             title="Tìm kiếm nhanh toàn hệ thống (Ctrl+K)"
             aria-label="Tìm kiếm nhanh toàn hệ thống"
           >
             <Search className="size-3.5" />
-            <span className="hidden lg:inline">Tìm nhanh</span>
+            <span className="hidden xl:inline">Tìm kiếm</span>
+            <kbd className="ml-1 hidden rounded border border-border bg-secondary px-1 py-0.5 font-mono text-[9px] text-muted-foreground xl:inline">
+              ⌘K
+            </kbd>
           </button>
 
           <button
             type="button"
             onClick={() => setNotesOpen(true)}
-            className="hidden sm:flex h-8.5 items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 text-xs text-[#C8ED78] hover:bg-white/10 transition-colors whitespace-nowrap shrink-0"
-            title="Mở Sổ tay Tiến độ & Ghi chú"
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-medium text-primary transition-colors hover:border-primary/40 sm:flex"
+            title="Mở Số tay Tiến độ & Ghi chú"
             aria-label="Mở Sổ tay Tiến độ"
           >
             <BookMarked className="size-3.5" />
-            <span className="hidden lg:inline">Sổ tay</span>
+            <span className="hidden xl:inline">Sổ tay</span>
           </button>
 
-          {/* Background Audio Controller */}
           <AudioController />
-
-          {/* Light / Dark Mode Toggle */}
           <ThemeToggle />
+          <AccountButton active={isActive("/tai-khoan")} />
 
-          {/* Tài khoản học sinh (khách vẫn dùng được toàn bộ bài học & thí nghiệm) */}
-          <AccountButton active={activePath === "/tai-khoan"} />
-
-          {/* Primary Action Button: "Vào phòng thí nghiệm" */}
           <Link
             to="/mo-phong"
-            className="group hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#16845A] dark:bg-[#38A875] px-3 py-1.5 text-xs font-semibold text-white dark:text-[#0B1511] shadow-[0_1px_3px_rgba(0,0,0,0.2)] transition-all duration-200 hover:bg-[#126b48] dark:hover:bg-[#4ade80] hover:shadow-[0_0_15px_rgba(56,168,117,0.4)] active:scale-[0.98]"
+            className="group hidden items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md lg:inline-flex"
           >
-            <Compass className="size-3.5 transition-transform group-hover:rotate-45" />
-            <span className="hidden md:inline">Vào phòng Lab 777+</span>
-            <span className="md:hidden">Lab 777+</span>
-            <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
+            <FlaskConical className="size-3.5" />
+            <span>Vào phòng Lab</span>
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
 
-          {/* Mobile hamburger menu toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-[#EDF5ED] hover:bg-white/10 xl:hidden"
-            aria-label="Mở menu chuyển trang"
+            className="flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground lg:hidden"
+            aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu chuyển trang"}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile dropdown menu */}
       {mobileMenuOpen && (
-        <div className="border-b border-[#153325] bg-[#091A13] dark:bg-[#06120D] px-4 py-3 xl:hidden">
-          <nav className="flex flex-col gap-1">
-            {/* Trên điện thoại nút Sổ tay được đưa vào menu để thanh tiêu đề không tràn ngang */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setNotesOpen(true);
-              }}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium text-[#C8ED78] hover:bg-white/5 sm:hidden"
-            >
-              <BookMarked className="size-3.5" />
-              Sổ tay tiến độ & ghi chú
-            </button>
-            {navLinks.map((item) => {
-              const isActive = activePath === item.href;
+        <div className="border-t border-border bg-card px-4 pb-5 pt-3 lg:hidden">
+          <nav className="grid grid-cols-2 gap-2" aria-label="Điều hướng di động">
+            {PRIMARY_NAV.map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium ${
+                    active
+                      ? "border-primary/40 bg-primary/10 text-primary"
+                      : "border-border bg-background text-foreground"
+                  }`}
+                >
+                  <Icon className="size-4" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-3 grid gap-1 border-t border-border pt-3">
+            {SECONDARY_NAV.map((item) => {
               const Icon = item.icon;
               return (
                 <Link
                   key={item.href}
                   to={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium ${
-                    isActive
-                      ? "bg-[#16845A]/25 text-[#C8ED78] font-bold"
-                      : "text-[#EDF5ED]/80 hover:bg-white/5 hover:text-white"
-                  }`}
+                  className="flex items-center justify-between rounded-lg px-2 py-2 text-xs text-muted-foreground hover:bg-secondary"
                 >
-                  {Icon && <Icon className="size-4 text-[#38A875]" />}
-                  <span>{item.label}</span>
+                  <span className="flex items-center gap-2">
+                    <Icon className="size-3.5" />
+                    {item.label}
+                  </span>
+                  <ChevronRight className="size-3.5" />
                 </Link>
               );
             })}
-            <div className="pt-2 border-t border-white/10">
-              <Link
-                to="/mo-phong"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-lg bg-[#16845A] py-2 text-xs font-semibold text-white"
-              >
-                <Compass className="size-4" />
-                <span>Vào phòng thí nghiệm 777 bài</span>
-              </Link>
-            </div>
-          </nav>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setNotesOpen(true);
+              }}
+              className="flex items-center gap-2 rounded-lg px-2 py-2 text-left text-xs text-muted-foreground hover:bg-secondary"
+            >
+              <BookMarked className="size-3.5" />
+              Sổ tay tiến độ & ghi chú
+            </button>
+          </div>
+
+          <Link
+            to="/mo-phong"
+            onClick={() => setMobileMenuOpen(false)}
+            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground"
+          >
+            <FlaskConical className="size-4" />
+            Vào phòng thí nghiệm 777 bài
+          </Link>
         </div>
       )}
+
       <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
       <StudyAssistantDrawer open={notesOpen} onClose={() => setNotesOpen(false)} />
     </header>

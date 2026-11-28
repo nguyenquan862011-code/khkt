@@ -14,7 +14,6 @@ interface AnswerDetail {
 const SOURCE_LABELS: Record<string, string> = {
   practice: "Luyện tập",
   lesson: "Bài học",
-  vdc: "Thử thách VDC",
   experiment: "Thí nghiệm",
 };
 

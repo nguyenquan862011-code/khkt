@@ -8,7 +8,7 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ className = "", variant = "header" }: ThemeToggleProps) {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -16,12 +16,12 @@ export function ThemeToggle({ className = "", variant = "header" }: ThemeToggleP
     const syncTheme = () => {
       try {
         const stored = localStorage.getItem(APP_CONFIG.backgroundAudio.storageKeyTheme);
-        if (stored === "light") {
-          setTheme("light");
-          document.documentElement.classList.remove("dark");
-        } else {
+        if (stored === "dark") {
           setTheme("dark");
           document.documentElement.classList.add("dark");
+        } else {
+          setTheme("light");
+          document.documentElement.classList.remove("dark");
         }
       } catch {
         setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
@@ -69,10 +69,10 @@ export function ThemeToggle({ className = "", variant = "header" }: ThemeToggleP
   if (!mounted) {
     return (
       <div
-        className={`flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/70 ${className}`}
+        className={`flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground ${className}`}
         aria-hidden="true"
       >
-        <Sun className="size-4 text-[#C8ED78]/70" />
+        <Sun className="size-4 text-primary" />
       </div>
     );
   }
@@ -83,9 +83,9 @@ export function ThemeToggle({ className = "", variant = "header" }: ThemeToggleP
     <button
       type="button"
       onClick={toggleTheme}
-      className={`group relative flex size-9 items-center justify-center rounded-lg border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38A875] ${
+      className={`group relative flex size-9 items-center justify-center rounded-lg border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
         variant === "header"
-          ? "border-white/10 bg-white/5 text-[#EDF5ED]/90 hover:bg-white/10 hover:text-white hover:border-[#38A875]/40"
+          ? "border-border bg-card text-foreground hover:border-primary/40 hover:bg-secondary"
           : "border-border bg-card text-foreground hover:bg-muted"
       } ${className}`}
       title={
@@ -95,9 +95,9 @@ export function ThemeToggle({ className = "", variant = "header" }: ThemeToggleP
     >
       <span className="sr-only">{isDark ? "Giao diện sáng" : "Giao diện tối"}</span>
       {isDark ? (
-        <Sun className="size-4 text-[#C8ED78] transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" />
+        <Sun className="size-4 text-primary transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" />
       ) : (
-        <Moon className="size-4 text-[#63B77A] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+        <Moon className="size-4 text-primary transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
       )}
     </button>
   );

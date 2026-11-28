@@ -25,7 +25,7 @@ export function Logo({
       {/* Official THPT Tam Giang Emblem Badge */}
       <div className="relative shrink-0 flex items-center justify-center">
         <div
-          className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#16845A]/40 to-[#C8ED78]/30 blur-[4px] -z-10"
+          className="absolute inset-0 -z-10 rounded-full bg-gradient-to-tr from-[#0f7d66]/30 to-[#47b497]/25 blur-[5px]"
           aria-hidden="true"
         />
         <img
@@ -34,7 +34,7 @@ export function Logo({
           width={currentSize.icon}
           height={currentSize.icon}
           style={{ width: `${currentSize.icon}px`, height: `${currentSize.icon}px` }}
-          className="rounded-full object-contain ring-1.5 ring-[#38A875]/60 shadow-[0_0_10px_rgba(56,168,117,0.3)] transition-transform duration-300 hover:scale-105 bg-white"
+          className="rounded-full bg-white object-contain ring-1 ring-[#0f7d66]/35 shadow-sm transition-transform duration-300 hover:scale-105"
           loading="eager"
         />
       </div>
@@ -46,17 +46,17 @@ export function Logo({
             className={`font-semibold tracking-tight whitespace-nowrap ${currentSize.text} text-inherit`}
           >
             <span>Trường THPT</span>
-            <span className="text-[#38A875] dark:text-[#72CF91] font-bold ml-1">Tam Giang</span>
+            <span className="ml-1 font-bold text-[#0f7d66] dark:text-[#32c49f]">Tam Giang</span>
           </div>
           {showTagline ? (
             <span
-              className={`font-mono tracking-wider text-[#63B77A] dark:text-[#72CF91] uppercase mt-1 ${currentSize.sub}`}
+              className={`mt-1 font-mono uppercase tracking-[0.14em] text-[#0f7d66] dark:text-[#7ee0c0] ${currentSize.sub}`}
             >
-              Phòng Thí Nghiệm Vật Lý Số
+              Phòng thí nghiệm Vật lý số
             </span>
           ) : (
-            <span className="text-inherit opacity-65 text-[10px] mt-0.5 font-medium tracking-tight whitespace-nowrap">
-              Phòng Thí Nghiệm Vật Lý Số
+            <span className="mt-0.5 whitespace-nowrap text-[10px] font-medium tracking-tight text-muted-foreground">
+              Phòng thí nghiệm Vật lý số
             </span>
           )}
         </div>

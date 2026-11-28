@@ -137,7 +137,7 @@ function RootShell({ children }: { children: ReactNode }) {
     select: (matches) => matches.at(-1)?.staticData.importedDocument,
   });
   const htmlProps = importedDocument?.html;
-  const htmlClassName = [htmlProps?.className, "dark"].filter(Boolean).join(" ");
+  const htmlClassName = [htmlProps?.className].filter(Boolean).join(" ");
 
   return (
     <html lang="vi" suppressHydrationWarning {...htmlProps} className={htmlClassName}>
@@ -147,13 +147,13 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               try {
                 var theme = localStorage.getItem('tamgiang_theme');
-                if (theme === 'light') {
-                  document.documentElement.classList.remove('dark');
-                } else {
+                if (theme === 'dark') {
                   document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
                 }
               } catch (e) {
-                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('dark');
               }
             `,
           }}
@@ -172,7 +172,7 @@ function RootShell({ children }: { children: ReactNode }) {
               operatingSystem: "All",
               inLanguage: "vi",
               description:
-                "Nền tảng học tập và mô phỏng Vật lý THPT trực quan gồm 777 bài học, 30 thí nghiệm kinh điển, thử thách VDC và sổ tay công thức.",
+                "Nền tảng học tập và mô phỏng Vật lý THPT trực quan gồm 777 bài học, 42 thí nghiệm kinh điển, ảnh thực nghiệm và sổ tay công thức.",
               provider: {
                 "@type": "EducationalOrganization",
                 name: "Trường THPT Tam Giang",
@@ -184,7 +184,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body
         {...importedDocument?.body}
-        className="min-h-screen bg-background text-foreground antialiased selection:bg-[#16845A]/20 selection:text-[#075C40] dark:selection:bg-[#38A875]/30 dark:selection:text-[#72CF91]"
+        className="min-h-screen bg-background text-foreground antialiased selection:bg-[#0f7d66]/20 selection:text-[#0a3f35] dark:selection:bg-[#32c49f]/30 dark:selection:text-[#7ee0c0]"
       >
         {children}
         <Scripts />

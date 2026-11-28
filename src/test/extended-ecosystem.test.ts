@@ -43,7 +43,7 @@ describe("TamGiangPhysics Extended Ecosystem Modules", () => {
     });
   });
 
-  describe("Advanced Physics Challenges (VDC)", () => {
+  describe("Advanced Physics Challenges", () => {
     it("VDC10-01: verifies multi-stage motion total distance and time", () => {
       const a1 = 1.0; // m/s^2
       const t1 = 20; // s

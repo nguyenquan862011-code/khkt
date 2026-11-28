@@ -431,7 +431,7 @@ export const EXPERIMENT_SETS = [
     code: "e02",
     key: "thi-nghiem/roi-tu-do-va-nem-xien",
     grade: "Lớp 10",
-    name: "Thí nghiệm: Rơi tự do & ném xiên (VDC)",
+    name: "Thí nghiệm: Rơi tự do & ném xiên (vận dụng cao)",
     experiment: "co-hoc",
     href: "/mo-phong",
   },

@@ -9,7 +9,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition for TamGiangPhysics: Modern Scientific & Academic UI
+ * TamGiang Physics — design system "Digital Science Lab".
+ * Light-first: paper white, lab teal, deep evergreen ink.
+ * Dark mode is a deep evergreen instrument panel, not a plain black page.
  */
 
 @theme inline {
@@ -40,11 +42,14 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Specific TamGiang Science brand tokens */
+  /* TamGiang brand tokens */
   --color-brand-deep: var(--brand-deep);
   --color-brand-main: var(--brand-main);
   --color-brand-soft: var(--brand-soft);
   --color-brand-lime: var(--brand-lime);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-mint: var(--brand-mint);
   --color-surface-primary: var(--surface-primary);
   --color-surface-secondary: var(--surface-secondary);
   --color-surface-card: var(--surface-card);
@@ -66,126 +71,138 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
-  /* TamGiang Science Light Mode tokens (Section 2.A) */
-  --surface-primary: #f7f8f2;
-  --surface-secondary: #eef3ec;
+  /* Light "lab paper" surfaces */
+  --surface-primary: #f5faf7;
+  --surface-secondary: #eaf4ee;
   --surface-card: #ffffff;
-  --surface-highlight: #e5f0e5;
-  --brand-deep: #075c40;
-  --brand-main: #16845a;
-  --brand-soft: #63b77a;
-  --brand-lime: #c8ed78;
-  --brand-navy: #0f2942;
-  --brand-blue: #1d4ed8;
-  --brand-cyan: #0284c7;
-  --text-primary: #172c23;
-  --text-muted: #65756b;
-  --border-subtle: #dce5da;
+  --surface-highlight: #ddf0e6;
 
-  /* Header in Light Mode: xanh đen rất đậm kết hợp chữ sáng */
-  --header-bg: #091a13;
-  --header-border: #153325;
-  --header-text: #edf5ed;
+  /* Brand: lab teal → evergreen */
+  --brand-deep: #0a3f35;
+  --brand-main: #0f7d66;
+  --brand-soft: #47b497;
+  --brand-lime: #c9f17c;
+  --brand-teal: #0f766e;
+  --brand-ink: #0b2b25;
+  --brand-mint: #e3f5ec;
 
-  /* Standard shadcn semantic variables for Light Mode */
-  --background: #f7f8f2;
-  --foreground: #172c23;
+  --text-primary: #0b2b25;
+  --text-muted: #587068;
+  --border-subtle: #d7e7df;
+
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --header-border: #dbe9e2;
+  --header-text: #0b2b25;
+
+  --background: #f5faf7;
+  --foreground: #0b2b25;
   --card: #ffffff;
-  --card-foreground: #172c23;
+  --card-foreground: #0b2b25;
   --popover: #ffffff;
-  --popover-foreground: #172c23;
-  --primary: #16845a;
+  --popover-foreground: #0b2b25;
+  --primary: #0f7d66;
   --primary-foreground: #ffffff;
-  --secondary: #eef3ec;
-  --secondary-foreground: #172c23;
-  --muted: #eef3ec;
-  --muted-foreground: #65756b;
-  --accent: #e5f0e5;
-  --accent-foreground: #075c40;
-  --destructive: #dc2626;
+  --secondary: #eaf4ee;
+  --secondary-foreground: #0b2b25;
+  --muted: #eaf4ee;
+  --muted-foreground: #587068;
+  --accent: #ddf0e6;
+  --accent-foreground: #0a3f35;
+  --destructive: #d64545;
   --destructive-foreground: #ffffff;
-  --border: #dce5da;
-  --input: #dce5da;
-  --ring: #16845a;
+  --border: #d7e7df;
+  --input: #d7e7df;
+  --ring: #0f7d66;
 
-  --sidebar: #eef3ec;
-  --sidebar-foreground: #172c23;
-  --sidebar-primary: #16845a;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b2b25;
+  --sidebar-primary: #0f7d66;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e5f0e5;
-  --sidebar-accent-foreground: #075c40;
-  --sidebar-border: #dce5da;
-  --sidebar-ring: #16845a;
+  --sidebar-accent: #eaf4ee;
+  --sidebar-accent-foreground: #0a3f35;
+  --sidebar-border: #dbe9e2;
+  --sidebar-ring: #0f7d66;
 
-  /* Legacy compatibility aliases */
-  --lab-deep: #075c40;
-  --lab-green: #16845a;
-  --lab-lime: #c8ed78;
-  --lab-paper: #f7f8f2;
+  /* Legacy compatibility aliases (imported lab pages) */
+  --lab-deep: #0a3f35;
+  --lab-green: #0f7d66;
+  --lab-lime: #c9f17c;
+  --lab-paper: #f5faf7;
   --lab-surface: #ffffff;
-  --lab-line: #dce5da;
-  --lab-ink: #172c23;
+  --lab-line: #d7e7df;
+  --lab-ink: #0b2b25;
+  --lab-tint: #eaf4ee;
+  --lab-subtle: #587068;
+  --lab-on-deep: #f2fbf7;
+  --lab-on-green: #ffffff;
+  --lab-shadow: rgba(11, 43, 37, 0.12);
 }
 
 .dark {
-  /* TamGiang Science Dark Mode tokens (Section 2.B) */
-  --surface-primary: #0b1511;
-  --surface-secondary: #101f18;
-  --surface-card: #15271e;
-  --surface-highlight: #1b3025;
-  --brand-deep: #075c40;
-  --brand-main: #38a875;
-  --brand-soft: #72cf91;
-  --brand-lime: #c8ed78;
-  --text-primary: #edf5ed;
-  --text-muted: #a5b7a8;
-  --border-subtle: #2b4033;
+  --surface-primary: #071712;
+  --surface-secondary: #0c241d;
+  --surface-card: #0e2a22;
+  --surface-highlight: #14382d;
 
-  /* Header in Dark Mode: xanh đen sâu */
-  --header-bg: #06120d;
-  --header-border: #12261c;
-  --header-text: #edf5ed;
+  --brand-deep: #0f7d66;
+  --brand-main: #32c49f;
+  --brand-soft: #7ee0c0;
+  --brand-lime: #c9f17c;
+  --brand-teal: #2dd4bf;
+  --brand-ink: #eaf7f1;
+  --brand-mint: #12332a;
 
-  /* Standard shadcn semantic variables for Dark Mode */
-  --background: #0b1511;
-  --foreground: #edf5ed;
-  --card: #15271e;
-  --card-foreground: #edf5ed;
-  --popover: #15271e;
-  --popover-foreground: #edf5ed;
-  --primary: #38a875;
-  --primary-foreground: #0b1511;
-  --secondary: #101f18;
-  --secondary-foreground: #edf5ed;
-  --muted: #101f18;
-  --muted-foreground: #a5b7a8;
-  --accent: #1b3025;
-  --accent-foreground: #72cf91;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #2b4033;
-  --input: #2b4033;
-  --ring: #38a875;
+  --text-primary: #eaf7f1;
+  --text-muted: #a3c2b7;
+  --border-subtle: #1d4438;
 
-  --sidebar: #101f18;
-  --sidebar-foreground: #edf5ed;
-  --sidebar-primary: #38a875;
-  --sidebar-primary-foreground: #0b1511;
-  --sidebar-accent: #1b3025;
-  --sidebar-accent-foreground: #72cf91;
-  --sidebar-border: #2b4033;
-  --sidebar-ring: #38a875;
+  --header-bg: rgba(7, 23, 18, 0.9);
+  --header-border: #17392e;
+  --header-text: #eaf7f1;
 
-  /* Legacy compatibility aliases */
-  --lab-deep: #075c40;
-  --lab-green: #38a875;
-  --lab-lime: #c8ed78;
-  --lab-paper: #0b1511;
-  --lab-surface: #15271e;
-  --lab-line: #2b4033;
-  --lab-ink: #edf5ed;
+  --background: #071712;
+  --foreground: #eaf7f1;
+  --card: #0e2a22;
+  --card-foreground: #eaf7f1;
+  --popover: #0e2a22;
+  --popover-foreground: #eaf7f1;
+  --primary: #32c49f;
+  --primary-foreground: #04211a;
+  --secondary: #0c241d;
+  --secondary-foreground: #eaf7f1;
+  --muted: #0c241d;
+  --muted-foreground: #a3c2b7;
+  --accent: #14382d;
+  --accent-foreground: #7ee0c0;
+  --destructive: #f87171;
+  --destructive-foreground: #1a0a0a;
+  --border: #1d4438;
+  --input: #1d4438;
+  --ring: #32c49f;
+
+  --sidebar: #0b241d;
+  --sidebar-foreground: #eaf7f1;
+  --sidebar-primary: #32c49f;
+  --sidebar-primary-foreground: #04211a;
+  --sidebar-accent: #14382d;
+  --sidebar-accent-foreground: #7ee0c0;
+  --sidebar-border: #1d4438;
+  --sidebar-ring: #32c49f;
+
+  --lab-deep: #0f7d66;
+  --lab-green: #32c49f;
+  --lab-lime: #c9f17c;
+  --lab-paper: #071712;
+  --lab-surface: #0e2a22;
+  --lab-line: #1d4438;
+  --lab-ink: #eaf7f1;
+  --lab-tint: #0c241d;
+  --lab-subtle: #a3c2b7;
+  --lab-on-deep: #eaf7f1;
+  --lab-on-green: #04211a;
+  --lab-shadow: rgba(0, 0, 0, 0.4);
 }
 
 @layer base {
@@ -213,9 +230,94 @@
   .font-mono {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand-main) 22%, transparent);
+  }
 }
 
-/* Scientific Card and Elevation styles */
+@layer utilities {
+  /* Precision-grid backdrop used across hero + lab surfaces */
+  .lab-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--brand-main) 13%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--brand-main) 13%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .lab-grid-fade {
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+  }
+
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand-main);
+  }
+
+  .display-title {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .surface-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      0 1px 2px rgba(11, 43, 37, 0.04),
+      0 12px 32px -24px rgba(11, 43, 37, 0.35);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .surface-card:hover {
+    border-color: color-mix(in srgb, var(--brand-main) 45%, var(--color-border));
+    box-shadow:
+      0 2px 4px rgba(11, 43, 37, 0.05),
+      0 18px 40px -26px rgba(11, 43, 37, 0.45);
+  }
+
+  .photo-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 24, 19, 0) 30%,
+      rgba(5, 24, 19, 0.55) 72%,
+      rgba(5, 24, 19, 0.92) 100%
+    );
+  }
+
+  .deep-panel {
+    background:
+      radial-gradient(1100px 420px at 12% -10%, rgba(71, 180, 151, 0.28), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(201, 241, 124, 0.12), transparent 55%),
+      linear-gradient(160deg, #0a2f27 0%, #07211b 60%, #061a15 100%);
+  }
+
+  .tick-rule {
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--brand-main) 40%, transparent) 0 1px,
+      transparent 1px 12px
+    );
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Scientific card and elevation styles */
 .science-card {
   background-color: var(--color-card);
   border: 1px solid var(--color-border);
@@ -227,12 +329,7 @@
 
 .science-card:hover {
   border-color: var(--brand-soft);
-  box-shadow: 0 4px 12px -2px rgba(22, 132, 90, 0.12);
-}
-
-.dark .science-card:hover {
-  border-color: rgba(114, 207, 145, 0.35);
-  box-shadow: 0 4px 16px -2px rgba(56, 168, 117, 0.2);
+  box-shadow: 0 8px 24px -12px rgba(15, 125, 102, 0.28);
 }
 
 /* Critical: Never invert, filter, or hue-shift raw physics experiments */
@@ -245,25 +342,72 @@ iframe {
   filter: none !important;
 }
 
-/* Subtle scientific gradient text */
+/* Scientific gradient text */
 .text-gradient-science {
-  background: linear-gradient(135deg, var(--brand-main) 0%, var(--brand-soft) 100%);
+  background: linear-gradient(120deg, #0a3f35 0%, #0f7d66 45%, #47b497 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .dark .text-gradient-science {
-  background: linear-gradient(135deg, #72cf91 0%, #c8ed78 100%);
+  background: linear-gradient(120deg, #7ee0c0 0%, #32c49f 55%, #c9f17c 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Glass Card utility */
 .glass-card {
-  background: var(--color-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--color-card) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--color-border);
+}
+
+/* Soft ambient motion for lab illustrations */
+@keyframes tg-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.tg-float {
+  animation: tg-float 7s ease-in-out infinite;
+}
+
+@keyframes tg-scan {
+  0% {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+.tg-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(201, 241, 124, 0.35), transparent);
+  animation: tg-scan 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-float,
+  .tg-scan::after {
+    animation: none;
+  }
 }
 
 @media print {

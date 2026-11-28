@@ -8,18 +8,18 @@ import { EXPERIMENT_PHOTOS, PHOTO_FALLBACK_TEXT } from "@/data/experiment-photos
 import { getLearningState, updateStudyPreferences } from "@/lib/learning-store";
 
 describe("TamGiang Physics ecosystem upgrade & personalization", () => {
-  it("uses UniformCircularMotionExperiment on homepage with restored dark-green hero and zero dark-blue banner", () => {
+  it("presents the redesigned lab homepage with a photographic hero and no VDC challenge", () => {
     const indexPath = path.resolve(__dirname, "../routes/index.tsx");
     const indexSource = fs.readFileSync(indexPath, "utf-8");
 
-    expect(indexSource).toContain("UniformCircularMotionExperiment");
-    expect(indexSource).not.toContain("WaveInterferenceExperiment");
-    expect(indexSource).not.toContain("PrismDispersionExperiment");
-    expect(indexSource).not.toContain("#0F2942");
-    expect(indexSource).toContain("Đừng chỉ học công thức.");
-    expect(indexSource).toContain("Hãy quan sát cách thế giới");
+    expect(indexSource).toContain("hero-lab.jpg");
+    expect(indexSource).toContain("Quan sát. Đo đạc.");
+    expect(indexSource).toContain("Hiểu bản chất.");
     expect(indexSource).toContain("Vào phòng thí nghiệm");
-    expect(indexSource).toContain("from-[#0d1d16]");
+    expect(indexSource).toContain("PHYSICS_TOPICS");
+    expect(indexSource).not.toContain("/vdc");
+    expect(indexSource).not.toContain("VDC_PROBLEMS");
+    expect(indexSource).not.toContain("#0F2942");
   });
 
   // Từ khi có tài khoản học sinh: biểu mẫu đăng nhập/đăng ký chỉ nằm trong src/components/account/
@@ -55,14 +55,15 @@ describe("TamGiang Physics ecosystem upgrade & personalization", () => {
     expect(APP_CONFIG.authorCredit).toBe("Trần Đình Nguyên Quân");
     expect(footerSource).toContain("APP_CONFIG.feedbackEmail");
     expect(footerSource).toContain("APP_CONFIG.authorCredit");
-    expect(footerSource).toContain("ĐỒNG HÀNH & PHÁT TRIỂN");
+    expect(footerSource).toContain("Khám phá");
+    expect(footerSource).toContain("Học liệu");
   });
 
-  it("has 54 unique verified real local lab photos with open-license credits and clean fallback", () => {
+  it("has 55 unique local lab photos with explicit credits and clean fallback", () => {
     expect(PHOTO_FALLBACK_TEXT).toBe("Đang cập nhật ảnh thí nghiệm thực tế.");
 
     const entries = Object.values(EXPERIMENT_PHOTOS);
-    expect(entries.length).toBe(54);
+    expect(entries.length).toBe(55);
 
     // Zero duplicate src files across different experiments
     const uniqueSrcs = new Set(entries.map((e) => e.src));
@@ -73,18 +74,21 @@ describe("TamGiang Physics ecosystem upgrade & personalization", () => {
       expect(fs.existsSync(fileOnDisk)).toBe(true);
       const stat = fs.statSync(fileOnDisk);
       expect(stat.size).toBeGreaterThan(10_000);
-      expect(item.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      if (item.kind === "illustration") {
+        expect(item.sourceName).toBe("Ảnh dựng minh họa");
+        expect(item.author).toBe("TamGiang Physics Lab");
+      } else {
+        expect(item.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      }
       expect(item.license.length).toBeGreaterThan(2);
     }
 
-    // 29 of 30 CLASSIC_EXPERIMENTS (41 of 42 ALL_CLASSIC_EXPERIMENTS) have unique real photos; only CE04 intentionally uses fallback
+    // Cả 42 thí nghiệm kinh điển đều có ảnh riêng (CE04 dùng ảnh dựng minh họa có ghi chú rõ ràng).
     const classicWithPhotos = CLASSIC_EXPERIMENTS.filter((e) => Boolean(EXPERIMENT_PHOTOS[e.id]));
-    const classicFallback = CLASSIC_EXPERIMENTS.filter((e) => !EXPERIMENT_PHOTOS[e.id]);
-    expect(classicWithPhotos.length).toBe(29);
-    expect(classicFallback.map((e) => e.code)).toEqual(["CE04"]);
+    expect(classicWithPhotos.length).toBe(30);
 
     const allWithPhotos = ALL_CLASSIC_EXPERIMENTS.filter((e) => Boolean(EXPERIMENT_PHOTOS[e.id]));
-    expect(allWithPhotos.length).toBe(41);
+    expect(allWithPhotos.length).toBe(42);
   });
 
   it("persists auth-free personalization preferences in local learning store", () => {

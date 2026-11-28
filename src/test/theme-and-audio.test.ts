@@ -9,29 +9,29 @@ describe("TamGiangPhysics Design System & Audio System", () => {
     const cssPath = path.resolve(__dirname, "../styles.css");
     const cssContent = fs.readFileSync(cssPath, "utf-8").toLowerCase();
 
-    // Exact Light Mode tokens required by design spec
-    expect(cssContent).toContain("#f7f8f2"); // Light primary background
-    expect(cssContent).toContain("#eef3ec"); // Light secondary background
+    // Light Mode — "Digital Science Lab" palette
+    expect(cssContent).toContain("#f5faf7"); // Light primary background (lab paper)
+    expect(cssContent).toContain("#eaf4ee"); // Light secondary background (mint)
     expect(cssContent).toContain("#ffffff"); // Light card background
-    expect(cssContent).toContain("#e5f0e5"); // Light highlight area
-    expect(cssContent).toContain("#075c40"); // Dark brand green
-    expect(cssContent).toContain("#16845a"); // Light main green
-    expect(cssContent).toContain("#63b77a"); // Light soft green
-    expect(cssContent).toContain("#c8ed78"); // Lime accent
-    expect(cssContent).toContain("#172c23"); // Light primary text
-    expect(cssContent).toContain("#65756b"); // Light secondary text
-    expect(cssContent).toContain("#dce5da"); // Light border
+    expect(cssContent).toContain("#ddf0e6"); // Light highlight area
+    expect(cssContent).toContain("#0a3f35"); // Deep evergreen
+    expect(cssContent).toContain("#0f7d66"); // Light main teal-green
+    expect(cssContent).toContain("#47b497"); // Light soft green
+    expect(cssContent).toContain("#c9f17c"); // Lime accent
+    expect(cssContent).toContain("#0b2b25"); // Light primary text (ink)
+    expect(cssContent).toContain("#587068"); // Light secondary text
+    expect(cssContent).toContain("#d7e7df"); // Light border
 
-    // Exact Dark Mode tokens required by design spec
-    expect(cssContent).toContain("#0b1511"); // Dark primary background
-    expect(cssContent).toContain("#101f18"); // Dark secondary background
-    expect(cssContent).toContain("#15271e"); // Dark card background
-    expect(cssContent).toContain("#1b3025"); // Dark highlight card
-    expect(cssContent).toContain("#38a875"); // Dark main green
-    expect(cssContent).toContain("#72cf91"); // Dark bright green
-    expect(cssContent).toContain("#edf5ed"); // Dark primary text
-    expect(cssContent).toContain("#a5b7a8"); // Dark secondary text
-    expect(cssContent).toContain("#2b4033"); // Dark border
+    // Dark Mode — deep evergreen instrument panel
+    expect(cssContent).toContain("#071712"); // Dark primary background
+    expect(cssContent).toContain("#0c241d"); // Dark secondary background
+    expect(cssContent).toContain("#0e2a22"); // Dark card background
+    expect(cssContent).toContain("#14382d"); // Dark highlight card
+    expect(cssContent).toContain("#32c49f"); // Dark main green
+    expect(cssContent).toContain("#7ee0c0"); // Dark bright green
+    expect(cssContent).toContain("#eaf7f1"); // Dark primary text
+    expect(cssContent).toContain("#a3c2b7"); // Dark secondary text
+    expect(cssContent).toContain("#1d4438"); // Dark border
   });
 
   it("verifies physical spectrum and raw physics preservation rules in CSS", () => {

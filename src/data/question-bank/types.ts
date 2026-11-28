@@ -76,8 +76,8 @@ interface QuestionBase {
   experiment?: string;
 }
 
-/** 10 dạng vận dụng cao có chiều sâu. */
-export const VDC_TYPES = {
+/** 10 dạng phân tích vận dụng cao có chiều sâu. */
+export const DEEP_ANALYSIS_TYPES = {
   "nhieu-buoc": "Bài toán nhiều bước",
   nguoc: "Bài toán ngược",
   "do-thi": "Phân tích đồ thị nâng cao",
@@ -90,10 +90,10 @@ export const VDC_TYPES = {
   "lien-chuong": "Tổng hợp liên chương",
 } as const;
 
-export type VdcType = keyof typeof VDC_TYPES;
+export type DeepAnalysisType = keyof typeof DEEP_ANALYSIS_TYPES;
 
 export interface DeepAnalysis {
-  type: VdcType;
+  type: DeepAnalysisType;
   /** Phân tích tư duy / hướng giải. */
   thinking: string;
   /** Kiến thức cần vận dụng. */
