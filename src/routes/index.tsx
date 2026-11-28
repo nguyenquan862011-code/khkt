@@ -6,6 +6,7 @@ import { UniformCircularMotionExperiment } from "@/components/circular-motion-ex
 import { ExperimentPhoto } from "@/components/experiment-photo";
 import { ExperimentPracticeLink } from "@/components/practice/experiment-practice-link";
 import { ShowcaseTopics } from "@/components/showcase-topics";
+import { DashboardHighlights } from "@/components/dashboard-highlights";
 import { InteractivePhysicsLab } from "@/components/interactive-physics-lab";
 import { curriculum, searchLessons, type LessonMeta } from "@/data/curriculum";
 import { CLASSIC_EXPERIMENTS } from "@/data/classic-experiments";
@@ -322,7 +323,7 @@ function Index() {
         {/* Original Dark-Green Scientific Hero Section + Interactive Uniform Circular Motion Lab */}
         <section
           aria-labelledby="hero-title"
-          className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#0d1d16] via-background to-background px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+          className="relative overflow-hidden border-b border-border bg-background px-4 py-5 sm:px-6 sm:py-7 lg:px-8"
         >
           {/* Subtle Lab Grid & Emerald-Lime Ambient Glows */}
           <div
@@ -346,7 +347,7 @@ function Index() {
             className="pointer-events-none absolute top-1/4 -right-32 size-[26rem] rounded-full bg-[#C8ED78]/10 blur-3xl"
           />
 
-          <div className="relative mx-auto max-w-7xl">
+          <div className="hero-panel relative mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] p-5 sm:p-8 lg:p-10">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left Column: Original Mission Headline, Intro & Actions */}
               <div className="space-y-6 lg:col-span-5">
@@ -821,6 +822,12 @@ function Index() {
             </div>
           </div>
         </section>
+
+        <DashboardHighlights
+          totalLessons={curriculum.total}
+          completedLabs={learningState.completedLabs.length}
+          viewedLessons={learningState.viewedLessons.length}
+        />
 
         {/* Real Physics Photography Archive Strip with Verified Credits */}
         <section className="border-b border-border bg-secondary/35 px-4 py-12 sm:px-6 lg:px-8">

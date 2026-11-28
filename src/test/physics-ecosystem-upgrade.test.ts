@@ -19,7 +19,7 @@ describe("TamGiang Physics ecosystem upgrade & personalization", () => {
     expect(indexSource).toContain("Khám phá Vật lý qua");
     expect(indexSource).toContain("mô phỏng tương tác");
     expect(indexSource).toContain("Bắt đầu khám phá");
-    expect(indexSource).toContain("from-[#0d1d16]");
+    expect(indexSource).toContain("hero-panel");
   });
 
   // Từ khi có tài khoản học sinh: biểu mẫu đăng nhập/đăng ký chỉ nằm trong src/components/account/
