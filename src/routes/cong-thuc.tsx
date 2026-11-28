@@ -121,18 +121,18 @@ function CongThucPage() {
 
       <main className="flex-1 pb-16">
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border bg-secondary/50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <section className="border-b border-border bg-[#091A13] dark:bg-[#06120D] text-[#EDF5ED] px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-              <BookOpen className="size-3.5" />
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#72CF91] mb-3">
+              <BookOpen className="size-3.5 text-[#C8ED78]" />
               <span>
                 Kho công thức · {FORMULA_DATABASE.length} biểu thức chuẩn 8 chuyên đề THPT
               </span>
             </p>
-            <h1 className="display-title text-balance text-2xl font-extrabold text-foreground sm:text-4xl">
+            <h1 className="text-balance text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
               Mỗi Công Thức Là Một Câu Chuyện Về Cách Tự Nhiên Vận Hành
             </h1>
-            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            <p className="mt-2 max-w-2xl text-xs sm:text-sm text-[#EDF5ED]/85 leading-relaxed">
               Công thức chỉ có ý nghĩa khi bạn biết nó đến từ đâu. Tra cứu ý nghĩa vật lý, kiểm
               chứng thứ nguyên SI, điều kiện áp dụng và máy tính thay số cho từng đại lượng Lớp 10,
               11, 12.
@@ -142,13 +142,13 @@ function CongThucPage() {
             <div className="mt-6 flex flex-col gap-3">
               <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                 <div className="relative flex-1 max-w-md">
-                  <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
+                  <Search className="absolute left-3 top-2.5 size-4 text-[#EDF5ED]/50" />
                   <input
                     type="text"
                     placeholder="Tìm theo tên công thức, chuyên đề hoặc biểu thức..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full rounded-xl border border-border bg-card py-2 pl-9 pr-4 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 pl-9 pr-4 py-2 text-xs text-white placeholder:text-[#EDF5ED]/40 focus:border-[#38A875] focus:outline-none"
                   />
                 </div>
 
@@ -160,8 +160,8 @@ function CongThucPage() {
                       onClick={() => setGradeFilter(g)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                         gradeFilter === g
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                          ? "bg-[#16845A] text-white shadow-sm"
+                          : "bg-white/5 text-[#EDF5ED]/70 hover:bg-white/10 hover:text-white"
                       }`}
                     >
                       {g === "all" ? "Tất cả lớp" : g}
@@ -177,8 +177,8 @@ function CongThucPage() {
                   onClick={() => setDomainFilter("all")}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     domainFilter === "all"
-                      ? "bg-primary text-primary-foreground font-semibold"
-                      : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                      ? "bg-[#38A875] text-[#06120D] font-semibold"
+                      : "bg-white/5 text-[#EDF5ED]/75 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   Tất cả lĩnh vực ({FORMULA_DATABASE.length})
@@ -190,8 +190,8 @@ function CongThucPage() {
                     onClick={() => setDomainFilter(dom)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       domainFilter === dom
-                        ? "bg-primary text-primary-foreground font-semibold"
-                        : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                        ? "bg-[#38A875] text-[#06120D] font-semibold"
+                        : "bg-white/5 text-[#EDF5ED]/75 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {dom}
@@ -202,8 +202,8 @@ function CongThucPage() {
                   onClick={() => setDomainFilter("favorites")}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     domainFilter === "favorites"
-                      ? "bg-amber-400 text-[#3b2400] font-semibold"
-                      : "border border-border bg-card text-amber-700 hover:text-amber-800 dark:text-amber-300"
+                      ? "bg-amber-400 text-[#06120D] font-semibold"
+                      : "bg-white/5 text-amber-200 hover:bg-white/10"
                   }`}
                 >
                   Đã lưu ({favoriteIds.length})

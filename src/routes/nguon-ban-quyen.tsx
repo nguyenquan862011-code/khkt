@@ -39,12 +39,12 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="surface-card rounded-2xl p-5 sm:p-6">
-      <h2 className="flex items-center gap-2.5 text-base font-bold text-foreground sm:text-lg">
+    <section className="rounded-2xl border border-[#153325] bg-[#091A13] p-5 sm:p-6">
+      <h2 className="flex items-center gap-2.5 text-base font-bold text-[#72CF91] sm:text-lg">
         <Icon className="size-5 shrink-0" />
         {title}
       </h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#C8DACB]">{children}</div>
     </section>
   );
 }
@@ -52,7 +52,7 @@ function Section({
 function Bullet({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-2">
-      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#38A875]" />
       <span>{children}</span>
     </li>
   );
@@ -66,17 +66,17 @@ function AttributionPage() {
     <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <Link
         to="/"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#72CF91] hover:underline"
       >
         <ArrowLeft className="size-3.5" /> Về trang chủ
       </Link>
 
       <header className="mt-5 space-y-3">
-        <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-primary uppercase">
+        <p className="inline-flex items-center gap-2 rounded-full border border-[#38A875]/40 bg-[#38A875]/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#72CF91] uppercase">
           <ShieldCheck className="size-3.5" /> Minh bạch học thuật
         </p>
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">Nguồn &amp; Bản quyền</h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <h1 className="text-2xl font-bold text-[#EDF5ED] sm:text-3xl">Nguồn &amp; Bản quyền</h1>
+        <p className="text-sm leading-relaxed text-[#A5B7A8]">
           Trang này liệt kê chính xác phần nào của Phòng Thí Nghiệm Vật Lý Số do Trường THPT Tam
           Giang tự xây dựng, phần nào dùng tài nguyên của bên thứ ba, và theo giấy phép nào. Mục
           tiêu: tôn trọng quyền tác giả và để người dùng kiểm chứng được nguồn gốc tài liệu.
@@ -117,14 +117,14 @@ function AttributionPage() {
             <strong>Creative Commons Attribution 4.0 (CC BY 4.0)</strong>. Giấy phép này cho phép sử
             dụng, phân phối lại và chỉnh sửa, với điều kiện ghi công tác giả.
           </p>
-          <div className="rounded-xl border border-border bg-secondary/50 p-3.5 text-xs">
-            <p className="font-semibold text-foreground">Ghi công:</p>
+          <div className="rounded-xl border border-[#153325] bg-[#0B1511] p-3.5 text-xs">
+            <p className="font-semibold text-[#EDF5ED]">Ghi công:</p>
             <p className="mt-1">
               © 2024–2025 Sascha Ende · Licensed under Creative Commons Attribution 4.0 (CC BY 4.0)
             </p>
             <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
               <a
-                className="inline-flex items-center gap-1 text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-[#72CF91] hover:underline"
                 href="https://creativecommons.org/licenses/by/4.0/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -132,7 +132,7 @@ function AttributionPage() {
                 Giấy phép CC BY 4.0 <ExternalLink className="size-3" />
               </a>
               <a
-                className="inline-flex items-center gap-1 text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-[#72CF91] hover:underline"
                 href="https://ende.app/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -171,7 +171,7 @@ function AttributionPage() {
           </p>
           <a
             href={`mailto:${APP_CONFIG.feedbackEmail}`}
-            className="inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3.5 py-2 text-sm font-semibold text-primary hover:bg-primary/20"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#38A875]/40 bg-[#38A875]/10 px-3.5 py-2 text-sm font-semibold text-[#72CF91] hover:bg-[#38A875]/20"
           >
             <Mail className="size-4" /> {APP_CONFIG.feedbackEmail}
           </a>

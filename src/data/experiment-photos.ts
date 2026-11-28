@@ -7,8 +7,6 @@ export interface ExperimentPhotoMeta {
   sourceUrl: string;
   author: string;
   license: string;
-  /** "photo" (mặc định) = ảnh chụp thực nghiệm; "illustration" = ảnh dựng minh họa. */
-  kind?: "photo" | "illustration";
 }
 
 export const EXPERIMENT_PHOTOS: Record<string, ExperimentPhotoMeta> = {
@@ -159,7 +157,7 @@ export const EXPERIMENT_PHOTOS: Record<string, ExperimentPhotoMeta> = {
     license: "CC BY 3.0",
   },
 
-  // === Thư viện Thí nghiệm Kinh điển (CE01 – CE42) ===
+  // === Thư viện Thí nghiệm Kinh điển (CE01 – CE42, trừ CE04 đang dùng fallback) ===
   "ce01-galilei-roi-tu-do": {
     id: "ce01-galilei-roi-tu-do",
     src: "/images/experiments/ce01-free-fall-tube.jpg",
@@ -192,18 +190,6 @@ export const EXPERIMENT_PHOTOS: Record<string, ExperimentPhotoMeta> = {
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Monumental_clock_by_Farcot,_1878.jpg",
     author: "E. Neurdein",
     license: "Public domain",
-  },
-  "ce04-atwood-dinh-luat-2-newton": {
-    id: "ce04-atwood-dinh-luat-2-newton",
-    src: "/images/experiments/ce04-atwood-machine.jpg",
-    title: "Máy Atwood: ròng rọc nhẹ, hai quả cân và thước đo quãng đường",
-    caption:
-      "Hai vật khối lượng m₁, m₂ nối bằng dây vắt qua ròng rọc; hiệu trọng lực kéo hệ chuyển động với gia tốc a = (m₂−m₁)g/(m₁+m₂+m_ròng rọc).",
-    sourceName: "Ảnh dựng minh họa",
-    sourceUrl: "/nguon-ban-quyen",
-    author: "TamGiang Physics Lab",
-    license: "Minh họa nội bộ",
-    kind: "illustration",
   },
   "ce05-dinh-luat-hooke": {
     id: "ce05-dinh-luat-hooke",

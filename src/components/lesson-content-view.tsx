@@ -27,7 +27,7 @@ function RichText({ text }: { text: string }) {
       {parts.map((part, i) => {
         if (part.startsWith("**") && part.endsWith("**")) {
           return (
-            <strong key={i} className="font-semibold text-foreground">
+            <strong key={i} className="font-semibold text-[#EDF5ED]">
               {part.slice(2, -2)}
             </strong>
           );
@@ -60,9 +60,9 @@ const CALLOUT_STYLES = {
   },
   tip: {
     icon: Lightbulb,
-    wrap: "border-primary/35 bg-primary/10",
-    title: "text-primary",
-    iconColor: "text-primary",
+    wrap: "border-[#38A875]/35 bg-[#38A875]/10",
+    title: "text-[#72CF91]",
+    iconColor: "text-[#38A875]",
   },
 } as const;
 
@@ -70,29 +70,29 @@ function Block({ block }: { block: LessonBlock }) {
   switch (block.type) {
     case "text":
       return (
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-[#C8DACB]">
           <RichText text={block.value} />
         </p>
       );
 
     case "formula":
       return (
-        <div className="rounded-xl border border-border bg-secondary/60 p-4">
-          <div className="font-mono text-base font-bold tracking-wide text-primary">
+        <div className="rounded-xl border border-[#153325] bg-[#0B1511] p-4">
+          <div className="font-mono text-base font-bold tracking-wide text-[#72CF91]">
             {block.expression}
           </div>
           {block.legend && (
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{block.legend}</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#8AA08D]">{block.legend}</p>
           )}
         </div>
       );
 
     case "list":
       return (
-        <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+        <ul className="space-y-2 text-sm leading-relaxed text-[#C8DACB]">
           {block.items.map((item, i) => (
             <li key={i} className="flex items-start gap-2">
-              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#38A875]" />
               <span>
                 <RichText text={item} />
               </span>
@@ -109,7 +109,7 @@ function Block({ block }: { block: LessonBlock }) {
           <Icon className={`mt-0.5 size-4 shrink-0 ${st.iconColor}`} />
           <div className="space-y-1">
             <p className={`text-xs font-semibold ${st.title}`}>{block.title}</p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <p className="text-xs leading-relaxed text-[#C8DACB]">
               <RichText text={block.value} />
             </p>
           </div>
@@ -119,14 +119,14 @@ function Block({ block }: { block: LessonBlock }) {
 
     case "table":
       return (
-        <div className="overflow-x-auto rounded-xl border border-border">
+        <div className="overflow-x-auto rounded-xl border border-[#153325]">
           <table className="w-full min-w-[30rem] border-collapse text-xs">
             <thead>
-              <tr className="bg-secondary/60">
+              <tr className="bg-[#0B1511]">
                 {block.headers.map((h) => (
                   <th
                     key={h}
-                    className="border-b border-border px-3 py-2 text-left font-semibold text-primary"
+                    className="border-b border-[#153325] px-3 py-2 text-left font-semibold text-[#72CF91]"
                   >
                     {h}
                   </th>
@@ -135,11 +135,11 @@ function Block({ block }: { block: LessonBlock }) {
             </thead>
             <tbody>
               {block.rows.map((row, r) => (
-                <tr key={r} className="even:bg-secondary/40">
+                <tr key={r} className="even:bg-[#0B1511]/50">
                   {row.map((cell, c) => (
                     <td
                       key={c}
-                      className="border-b border-border/60 px-3 py-2 align-top text-muted-foreground"
+                      className="border-b border-[#153325]/60 px-3 py-2 align-top text-[#C8DACB]"
                     >
                       {cell}
                     </td>
@@ -149,7 +149,7 @@ function Block({ block }: { block: LessonBlock }) {
             </tbody>
           </table>
           {block.caption && (
-            <p className="bg-secondary/60 px-3 py-1.5 text-[11px] text-muted-foreground">{block.caption}</p>
+            <p className="bg-[#0B1511] px-3 py-1.5 text-[11px] text-[#8AA08D]">{block.caption}</p>
           )}
         </div>
       );
@@ -162,42 +162,42 @@ function Block({ block }: { block: LessonBlock }) {
 function ExampleCard({ example }: { example: LessonExample }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-xl border border-border bg-secondary/60">
+    <div className="rounded-xl border border-[#153325] bg-[#0B1511]">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
         aria-expanded={open}
       >
-        <span className="text-sm font-semibold text-foreground">{example.title}</span>
+        <span className="text-sm font-semibold text-[#EDF5ED]">{example.title}</span>
         <ChevronDown
-          className={`size-4 shrink-0 text-primary transition-transform ${open ? "rotate-180" : ""}`}
+          className={`size-4 shrink-0 text-[#72CF91] transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <div className="space-y-3 border-t border-border px-4 py-3.5">
+        <div className="space-y-3 border-t border-[#153325] px-4 py-3.5">
           <div>
-            <p className="text-[11px] font-semibold tracking-wide text-primary uppercase">
+            <p className="text-[11px] font-semibold tracking-wide text-[#72CF91] uppercase">
               Đề bài
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{example.prompt}</p>
+            <p className="mt-1 text-sm leading-relaxed text-[#C8DACB]">{example.prompt}</p>
           </div>
           <ol className="space-y-2.5">
             {example.steps.map((s) => (
               <li key={s.label} className="flex items-start gap-2">
-                <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-[#38A875]" />
                 <div>
-                  <p className="text-xs font-semibold text-muted-foreground">{s.label}</p>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
+                  <p className="text-xs font-semibold text-[#A5B7A8]">{s.label}</p>
+                  <p className="text-sm leading-relaxed text-[#C8DACB]">{s.detail}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <div className="rounded-lg border border-primary/35 bg-primary/10 p-3">
-            <p className="text-[11px] font-semibold tracking-wide text-primary uppercase">
+          <div className="rounded-lg border border-[#38A875]/35 bg-[#38A875]/10 p-3">
+            <p className="text-[11px] font-semibold tracking-wide text-[#72CF91] uppercase">
               Kết quả
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-foreground">{example.answer}</p>
+            <p className="mt-1 text-sm leading-relaxed text-[#EDF5ED]">{example.answer}</p>
           </div>
         </div>
       )}
@@ -211,19 +211,19 @@ function ExerciseCard({ exercise, index }: { exercise: LessonExercise; index: nu
   const correct = picked === exercise.correctIndex;
 
   return (
-    <div className="rounded-xl border border-border bg-secondary/60 p-4">
-      <p className="text-sm font-semibold text-foreground">
+    <div className="rounded-xl border border-[#153325] bg-[#0B1511] p-4">
+      <p className="text-sm font-semibold text-[#EDF5ED]">
         Câu {index + 1}. {exercise.prompt}
       </p>
       <div className="mt-3 space-y-2">
         {exercise.options.map((opt, i) => {
           const isPicked = picked === i;
           const isRight = i === exercise.correctIndex;
-          let cls = "border-border bg-card hover:border-primary/50";
+          let cls = "border-[#2B4033] bg-[#091A13] hover:border-[#38A875]/50";
           if (answered) {
-            if (isRight) cls = "border-primary bg-primary/15";
+            if (isRight) cls = "border-[#38A875] bg-[#38A875]/15";
             else if (isPicked) cls = "border-red-500/60 bg-red-500/10";
-            else cls = "border-border bg-card opacity-60";
+            else cls = "border-[#2B4033] bg-[#091A13] opacity-60";
           }
           return (
             <button
@@ -231,13 +231,13 @@ function ExerciseCard({ exercise, index }: { exercise: LessonExercise; index: nu
               type="button"
               disabled={answered}
               onClick={() => setPicked(i)}
-              className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2 text-left text-sm text-muted-foreground transition-colors ${cls}`}
+              className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2 text-left text-sm text-[#C8DACB] transition-colors ${cls}`}
             >
-              <span className="mt-0.5 font-mono text-xs text-muted-foreground">
+              <span className="mt-0.5 font-mono text-xs text-[#8AA08D]">
                 {String.fromCharCode(65 + i)}.
               </span>
               <span className="flex-1">{opt}</span>
-              {answered && isRight && <CheckCircle2 className="mt-0.5 size-4 text-primary" />}
+              {answered && isRight && <CheckCircle2 className="mt-0.5 size-4 text-[#38A875]" />}
               {answered && isPicked && !isRight && (
                 <XCircle className="mt-0.5 size-4 text-red-400" />
               )}
@@ -249,14 +249,14 @@ function ExerciseCard({ exercise, index }: { exercise: LessonExercise; index: nu
         <div
           className={`mt-3 rounded-lg border p-3 text-xs leading-relaxed ${
             correct
-              ? "border-primary/40 bg-primary/10 text-muted-foreground"
+              ? "border-[#38A875]/40 bg-[#38A875]/10 text-[#C8DACB]"
               : "border-amber-500/30 bg-amber-500/10 text-amber-100"
           }`}
         >
           <p className="font-semibold">
             {correct ? "Chính xác!" : "Chưa đúng — đáp án đúng là "}
             {!correct && (
-              <span className="text-primary">
+              <span className="text-[#72CF91]">
                 {String.fromCharCode(65 + exercise.correctIndex)}
               </span>
             )}
@@ -272,20 +272,20 @@ function ReflectionCard({ reflection }: { reflection: LessonReflection }) {
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   return (
-    <div className="rounded-2xl border border-primary/40 bg-card p-4 sm:p-5">
-      <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-primary uppercase">
+    <div className="rounded-2xl border border-[#38A875]/40 bg-[#091A13] p-4 sm:p-5">
+      <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#72CF91] uppercase">
         <FlaskConical className="size-3.5" /> Suy ngẫm
       </p>
-      <p className="mt-2 text-sm font-semibold text-foreground">{reflection.question}</p>
+      <p className="mt-2 text-sm font-semibold text-[#EDF5ED]">{reflection.question}</p>
       <div className="mt-3 space-y-2">
         {reflection.options.map((opt, i) => {
           const isPicked = picked === i;
           const isRight = i === reflection.correctIndex;
-          let cls = "border-border bg-secondary/60 hover:border-primary/50";
+          let cls = "border-[#2B4033] bg-[#0B1511] hover:border-[#38A875]/50";
           if (answered) {
-            if (isRight) cls = "border-primary bg-primary/15";
+            if (isRight) cls = "border-[#38A875] bg-[#38A875]/15";
             else if (isPicked) cls = "border-red-500/60 bg-red-500/10";
-            else cls = "border-border bg-secondary/60 opacity-60";
+            else cls = "border-[#2B4033] bg-[#0B1511] opacity-60";
           }
           return (
             <button
@@ -293,7 +293,7 @@ function ReflectionCard({ reflection }: { reflection: LessonReflection }) {
               type="button"
               disabled={answered}
               onClick={() => setPicked(i)}
-              className={`w-full rounded-lg border px-3 py-2 text-left text-sm text-muted-foreground transition-colors ${cls}`}
+              className={`w-full rounded-lg border px-3 py-2 text-left text-sm text-[#C8DACB] transition-colors ${cls}`}
             >
               {opt}
             </button>
@@ -301,7 +301,7 @@ function ReflectionCard({ reflection }: { reflection: LessonReflection }) {
         })}
       </div>
       {answered && (
-        <p className="mt-3 rounded-lg border border-border bg-secondary/60 p-3 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-3 rounded-lg border border-[#153325] bg-[#0B1511] p-3 text-xs leading-relaxed text-[#C8DACB]">
           {reflection.explanation}
         </p>
       )}
@@ -312,7 +312,7 @@ function ReflectionCard({ reflection }: { reflection: LessonReflection }) {
 function ReviewBadge({ content }: { content: LessonContent }) {
   if (content.review.status === "teacher-reviewed") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38A875]/40 bg-[#38A875]/10 px-2.5 py-1 text-[11px] font-semibold text-[#72CF91]">
         <CheckCircle2 className="size-3" /> Giáo viên đã duyệt
       </span>
     );
@@ -330,24 +330,24 @@ function ReviewBadge({ content }: { content: LessonContent }) {
 export function LessonContentView({ content }: { content: LessonContent }) {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-1 pb-10">
-      <header className="space-y-3 border-b border-border pb-5">
+      <header className="space-y-3 border-b border-[#153325] pb-5">
         <div className="flex flex-wrap items-center gap-2">
           <ReviewBadge content={content} />
-          <span className="text-[11px] text-muted-foreground">Biên soạn: Trường THPT Tam Giang</span>
+          <span className="text-[11px] text-[#8AA08D]">Biên soạn: Trường THPT Tam Giang</span>
         </div>
-        <h1 className="text-xl font-bold text-foreground sm:text-2xl">{content.title}</h1>
+        <h1 className="text-xl font-bold text-[#EDF5ED] sm:text-2xl">{content.title}</h1>
         {content.objectives.length > 0 && (
-          <div className="rounded-xl border border-border bg-card p-3.5">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-primary uppercase">
+          <div className="rounded-xl border border-[#153325] bg-[#091A13] p-3.5">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[#72CF91] uppercase">
               <Target className="size-3.5" /> Mục tiêu bài học
             </p>
             <ul className="mt-2 space-y-1.5">
               {content.objectives.map((o, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
+                  className="flex items-start gap-2 text-xs leading-relaxed text-[#C8DACB]"
                 >
-                  <span className="mt-1.5 size-1 shrink-0 rounded-full bg-primary" />
+                  <span className="mt-1.5 size-1 shrink-0 rounded-full bg-[#38A875]" />
                   <span>{o}</span>
                 </li>
               ))}
@@ -364,7 +364,7 @@ export function LessonContentView({ content }: { content: LessonContent }) {
 
       {content.examples.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-base font-bold text-foreground">Ví dụ minh hoạ</h2>
+          <h2 className="text-base font-bold text-[#EDF5ED]">Ví dụ minh hoạ</h2>
           <div className="space-y-2.5">
             {content.examples.map((ex) => (
               <ExampleCard key={ex.id} example={ex} />
@@ -375,7 +375,7 @@ export function LessonContentView({ content }: { content: LessonContent }) {
 
       {content.exercises.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-base font-bold text-foreground">Bài tập tự kiểm tra</h2>
+          <h2 className="text-base font-bold text-[#EDF5ED]">Bài tập tự kiểm tra</h2>
           <div className="space-y-2.5">
             {content.exercises.map((ex, i) => (
               <ExerciseCard key={ex.id} exercise={ex} index={i} />

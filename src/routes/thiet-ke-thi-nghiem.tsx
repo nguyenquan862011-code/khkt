@@ -310,16 +310,16 @@ function ExperimentDesignerPage() {
 
       <main className="flex-1 pb-16">
         {/* Hero */}
-        <section className="no-print relative overflow-hidden border-b border-border bg-secondary/50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <section className="no-print border-b border-border bg-[#091A13] dark:bg-[#06120D] text-[#EDF5ED] px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <p className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-              <Compass className="size-3.5" />
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#72CF91] mb-3">
+              <Compass className="size-3.5 text-[#C8ED78]" />
               <span>Thiết kế Lab · Nhà khoa học bắt đầu bằng một câu hỏi</span>
             </p>
-            <h1 className="display-title text-balance text-2xl font-extrabold text-foreground sm:text-4xl">
+            <h1 className="text-balance text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
               Biến Ý Tưởng Thành Một Thí Nghiệm Có Thể Kiểm Chứng
             </h1>
-            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            <p className="mt-2 max-w-2xl text-xs sm:text-sm text-[#EDF5ED]/85 leading-relaxed">
               Từ một câu hỏi ban đầu, hãy lập kế hoạch thực nghiệm khoa học, đặt giả thuyết, ghi
               nhận số liệu đo đạc, vẽ đồ thị hồi quy tuyến tính và xuất báo cáo kèm sai số dụng cụ
               Δ_dc.

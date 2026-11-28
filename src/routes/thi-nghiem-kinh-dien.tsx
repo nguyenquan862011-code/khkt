@@ -6,16 +6,6 @@ import { ClassicExperimentDiagram } from "@/components/classic-experiment-diagra
 import { ExperimentPhoto } from "@/components/experiment-photo";
 import { ALL_CLASSIC_EXPERIMENTS, type ClassicCategory } from "@/data/classic-experiments";
 import { getLearningState, subscribeLearningState, toggleFavoriteItem } from "@/lib/learning-store";
-import { getExperimentGuide } from "@/data/experiment-guides";
-import {
-  ResponsiveContainer,
-  LineChart,
-  Line,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  Tooltip,
-} from "recharts";
 import {
   History,
   Play,
@@ -31,9 +21,6 @@ import {
   ExternalLink,
   Minus,
   Plus,
-  Target,
-  FlaskConical,
-  Table2 as TableIcon,
 } from "lucide-react";
 
 export const Route = createFileRoute("/thi-nghiem-kinh-dien")({
@@ -83,15 +70,6 @@ function ClassicExperimentsPage() {
     return subscribeLearningState((state) => {
       setFavoriteIds(state.favoriteExperiments);
     });
-  }, []);
-
-  // Hỗ trợ liên kết trực tiếp /thi-nghiem-kinh-dien?exp=<mã thí nghiệm>
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const requested = new URLSearchParams(window.location.search).get("exp");
-    if (requested && ALL_CLASSIC_EXPERIMENTS.some((experiment) => experiment.id === requested)) {
-      setSelectedExpId(requested);
-    }
   }, []);
 
   useEffect(() => {
@@ -164,49 +142,6 @@ function ClassicExperimentsPage() {
     return activeExperiment.compute(activeParams);
   }, [activeExperiment, activeParams]);
 
-  const activeGuide = useMemo(() => getExperimentGuide(activeExperiment.id), [activeExperiment.id]);
-
-  // Quét một thông số để dựng bảng số liệu + đồ thị — số liệu do chính mô hình tính.
-  const sweepParam = useMemo(() => {
-    return (
-      activeExperiment.modelParams.find((param) => param.max - param.min >= 4) ??
-      activeExperiment.modelParams[0]
-    );
-  }, [activeExperiment]);
-
-  const sweepData = useMemo(() => {
-    if (!sweepParam) return [];
-    const points = 7;
-    const step = (sweepParam.max - sweepParam.min) / (points - 1);
-    return Array.from({ length: points }, (_, index) => {
-      const x = Number((sweepParam.min + step * index).toFixed(2));
-      const params = { ...activeParams, [sweepParam.label]: x };
-      const metricsResult = activeExperiment.compute(params).metrics;
-      const numeric = (raw: string | undefined) => {
-        const parsed = Number(String(raw ?? "").replace(",", "."));
-        return Number.isFinite(parsed) ? parsed : null;
-      };
-      return {
-        x,
-        values: metricsResult.map((metric) => metric.value),
-        numeric: metricsResult.map((metric) => numeric(metric.value)),
-      };
-    });
-  }, [activeExperiment, activeParams, sweepParam]);
-
-  // Chỉ vẽ đồ thị khi có một đại lượng đo giữ nguyên giá trị số trên toàn dải quét.
-  const chartMetricIndex = useMemo(() => {
-    if (sweepData.length === 0) return -1;
-    return sweepData[0]!.numeric.findIndex((_, index) =>
-      sweepData.every((row) => row.numeric[index] !== null),
-    );
-  }, [sweepData]);
-
-  const chartData = useMemo(() => {
-    if (chartMetricIndex < 0) return [];
-    return sweepData.map((row) => ({ x: row.x, y: row.numeric[chartMetricIndex] }));
-  }, [sweepData, chartMetricIndex]);
-
   const handleSelectExperiment = (id: string) => {
     setSelectedExpId(id);
     setIsPlaying(false);
@@ -253,21 +188,22 @@ function ClassicExperimentsPage() {
 
       <main className="flex-1 pb-16">
         {/* Hero Section */}
-        <section className="relative overflow-hidden border-b border-border bg-secondary/50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-          <div className="absolute inset-0 lab-grid opacity-30" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl">
-            <p className="mb-3 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-              <History className="size-3.5" />
-              <span>Thư viện {ALL_CLASSIC_EXPERIMENTS.length} thí nghiệm Vật lý kinh điển</span>
+        <section className="relative overflow-hidden border-b border-border bg-[#091A13] dark:bg-[#06120D] text-[#EDF5ED] px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#72CF91] mb-3">
+              <History className="size-3.5 text-[#C8ED78]" />
+              <span>Thư viện {ALL_CLASSIC_EXPERIMENTS.length} thí nghiệm vật lý kinh điển</span>
             </p>
-            <h1 className="display-title max-w-3xl text-2xl font-extrabold text-foreground sm:text-4xl">
-              Những thí nghiệm làm thay đổi lịch sử Vật lý
+            <h1 className="text-balance text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Những Thí Nghiệm Làm Thay Đổi Lịch Sử Vật Lý
             </h1>
-            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
-              Mỗi thí nghiệm gồm ảnh dụng cụ thật, mục tiêu, cơ sở lý thuyết, cách bố trí, mô phỏng
-              tương tác, bảng số liệu và câu hỏi vận dụng. Thay đổi thông số để tự kiểm chứng.
+            <p className="mt-2 max-w-2xl text-xs sm:text-sm text-[#EDF5ED]/80 leading-relaxed">
+              Tái hiện {ALL_CLASSIC_EXPERIMENTS.length} thí nghiệm kinh điển từ Galilei, Newton,
+              Young, Faraday đến Rutherford, Bohr và Einstein: thiết lập giả thuyết, điều chỉnh
+              thông số, chạy mô phỏng trực quan và tự kiểm tra bản chất vật lý.
             </p>
 
+            {/* Category Filter & Quick Search */}
             <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap gap-2">
                 {[
@@ -283,10 +219,10 @@ function ClassicExperimentsPage() {
                     key={cat.id}
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       selectedCategory === cat.id
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "border border-border bg-card text-muted-foreground hover:text-foreground"
+                        ? "bg-[#16845A] text-white shadow-sm"
+                        : "bg-white/5 text-[#EDF5ED]/75 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {cat.label}
@@ -299,7 +235,7 @@ function ClassicExperimentsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm thí nghiệm hoặc nhà vật lý..."
-                className="w-full rounded-xl border border-border bg-card px-3 py-2 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary lg:w-72"
+                className="w-full lg:w-64 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white placeholder:text-white/50 outline-none focus:border-[#72CF91]"
                 aria-label="Tìm thí nghiệm kinh điển"
               />
             </div>
@@ -426,84 +362,6 @@ function ClassicExperimentsPage() {
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   {activeExperiment.description}
                 </p>
-
-                {activeGuide && (
-                  <div className="space-y-4">
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <section className="rounded-xl border border-border bg-secondary/30 p-4">
-                        <h4 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
-                          <Target className="size-3.5 text-primary" /> Mục tiêu thí nghiệm
-                        </h4>
-                        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                          {activeGuide.objective}
-                        </p>
-                        <h4 className="mt-3 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
-                          <Lightbulb className="size-3.5 text-amber-500" /> Cơ sở lý thuyết
-                        </h4>
-                        <p className="mt-1.5 rounded-lg bg-card px-3 py-2 font-mono text-[11px] leading-relaxed text-primary">
-                          {activeGuide.theory}
-                        </p>
-                      </section>
-
-                      <section className="rounded-xl border border-border bg-secondary/30 p-4">
-                        <h4 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
-                          <FlaskConical className="size-3.5 text-primary" /> Dụng cụ & thiết bị
-                        </h4>
-                        <ul className="mt-2 space-y-1.5 text-xs text-muted-foreground">
-                          {activeGuide.apparatus.map((item) => (
-                            <li key={item} className="flex gap-2">
-                              <span className="mt-1.5 size-1 shrink-0 rounded-full bg-primary" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    </div>
-
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <section className="rounded-xl border border-border bg-secondary/30 p-4">
-                        <h4 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
-                          <Sliders className="size-3.5 text-primary" /> Cách bố trí & thao tác
-                        </h4>
-                        <ol className="mt-2 list-inside list-decimal space-y-1.5 text-xs text-muted-foreground">
-                          {activeGuide.setup.map((step) => (
-                            <li key={step}>{step}</li>
-                          ))}
-                        </ol>
-                      </section>
-                      <section className="rounded-xl border border-border bg-secondary/30 p-4">
-                        <h4 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
-                          <CheckCircle2 className="size-3.5 text-primary" /> Kết quả cần quan sát
-                        </h4>
-                        <ul className="mt-2 space-y-1.5 text-xs text-muted-foreground">
-                          {activeGuide.observations.map((item) => (
-                            <li key={item} className="flex gap-2">
-                              <span className="mt-1.5 size-1 shrink-0 rounded-full bg-primary" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    </div>
-
-                    <section className="rounded-xl border border-primary/25 bg-primary/[0.06] p-4">
-                      <h4 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
-                        <Target className="size-3.5 text-primary" /> Câu hỏi vận dụng &amp; giải thích hiện tượng
-                      </h4>
-                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                        Từ số liệu đo được ({result.metrics[0]?.label ?? "đại lượng chính"}:{" "}
-                        <span className="font-mono font-semibold text-foreground">
-                          {result.metrics[0]?.value ?? "—"} {result.metrics[0]?.unit ?? ""}
-                        </span>
-                        ), em hãy giải thích vì sao kết quả lại như vậy và vận dụng cho tình huống:{" "}
-                        <span className="text-foreground">{activeGuide.applications}</span>
-                      </p>
-                      <p className="mt-2 rounded-lg bg-card px-3 py-2 font-mono text-[11px] leading-relaxed text-primary">
-                        Gợi ý kiểm chứng: {activeExperiment.lawConfirmed}
-                      </p>
-                    </section>
-                  </div>
-                )}
 
                 {/* Live Interactive SVG Visualizer */}
                 <ClassicExperimentDiagram
@@ -647,103 +505,7 @@ function ClassicExperimentsPage() {
                   <p className="text-xs sm:text-sm text-foreground leading-relaxed">
                     {result.summary}
                   </p>
-                  {activeGuide && (
-                    <p className="border-t border-primary/15 pt-2 text-xs leading-relaxed text-muted-foreground">
-                      <span className="font-semibold text-foreground">Liên hệ thực tế: </span>
-                      {activeGuide.applications}
-                    </p>
-                  )}
                 </div>
-
-                {/* Data table + chart */}
-                {sweepParam && (
-                  <div className="rounded-xl border border-border bg-card p-4 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-foreground">
-                        <TableIcon className="size-3.5 text-primary" /> Bảng số liệu & đồ thị mô phỏng
-                      </h4>
-                      <span className="font-mono text-[10px] text-muted-foreground">
-                        Quét {sweepParam.label} · {sweepParam.min}–{sweepParam.max} {sweepParam.unit}
-                      </span>
-                    </div>
-                    <div className="grid gap-4 lg:grid-cols-2">
-                      <div className="overflow-x-auto">
-                        <table className="w-full min-w-[18rem] text-left text-[11px]">
-                          <thead>
-                            <tr className="border-b border-border font-mono uppercase tracking-wider text-muted-foreground">
-                              <th className="py-1.5 pr-2 font-semibold">{sweepParam.label}</th>
-                              {result.metrics.map((metric) => (
-                                <th key={metric.label} className="py-1.5 pr-2 font-semibold">
-                                  {metric.label}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {sweepData.map((row) => (
-                              <tr key={row.x} className="border-b border-border/60 last:border-0">
-                                <td className="py-1.5 pr-2 font-mono font-semibold text-foreground">
-                                  {row.x} {sweepParam.unit}
-                                </td>
-                                {row.values.map((value, index) => (
-                                  <td key={index} className="py-1.5 pr-2 font-mono text-muted-foreground">
-                                    {value}
-                                  </td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                      <div className="h-52 w-full">
-                        {chartMetricIndex >= 0 ? (
-                        <ResponsiveContainer width="100%" height="100%">
-                          <LineChart data={chartData} margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                            <XAxis
-                              dataKey="x"
-                              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
-                              stroke="var(--border)"
-                            />
-                            <YAxis
-                              tick={{ fontSize: 10, fill: "var(--muted-foreground)" }}
-                              stroke="var(--border)"
-                            />
-                            <Tooltip
-                              contentStyle={{
-                                borderRadius: 10,
-                                border: "1px solid var(--border)",
-                                fontSize: 11,
-                                background: "var(--card)",
-                                color: "var(--foreground)",
-                              }}
-                              labelFormatter={(value) => `${sweepParam.label}: ${value} ${sweepParam.unit}`}
-                            />
-                            <Line
-                              type="monotone"
-                              dataKey="y"
-                              name={result.metrics[chartMetricIndex]?.label ?? sweepParam.label}
-                              stroke="#0f7d66"
-                              strokeWidth={2.2}
-                              dot={{ r: 2.5 }}
-                              isAnimationActive={false}
-                            />
-                          </LineChart>
-                        </ResponsiveContainer>
-                        ) : (
-                          <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-border px-4 text-center text-[11px] text-muted-foreground">
-                            Đại lượng này nhận giá trị đặc biệt trên một phần dải quét nên chưa thể
-                            dựng đồ thị liên tục. Bảng số liệu bên cạnh vẫn ghi đầy đủ từng mốc.
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <p className="text-[10px] leading-relaxed text-muted-foreground">
-                      Số liệu trong bảng do mô hình tính tại 7 giá trị của {sweepParam.label.toLowerCase()},
-                      giữ nguyên các thông số còn lại. Đây là kết quả mô phỏng, không phải số liệu đo thực tế.
-                    </p>
-                  </div>
-                )}
 
                 {/* Hypothesis & Procedure */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

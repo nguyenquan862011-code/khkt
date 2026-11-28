@@ -57,8 +57,8 @@ export function AccountButton({ active = false }: { active?: boolean }) {
       title={user ? user.displayName : "Tài khoản học sinh"}
       className={`flex h-8.5 max-w-[9.5rem] shrink-0 items-center gap-1.5 rounded-lg border px-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
         active
-          ? "border-primary/40 bg-primary/10 text-primary"
-          : "border-border bg-card text-foreground hover:bg-secondary"
+          ? "border-[#C8ED78]/50 bg-[#16845A]/30 text-[#C8ED78]"
+          : "border-white/10 bg-white/5 text-[#EDF5ED] hover:bg-white/10"
       }`}
     >
       {user ? <UserAvatar user={user} size={22} /> : <UserRound className="size-3.5" />}

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { APP_CONFIG } from "@/lib/config";
-import { subscribeLearningState, toggleFavoriteItem } from "@/lib/learning-store";
+import { getLearningState, subscribeLearningState, toggleFavoriteItem } from "@/lib/learning-store";
 import {
   Search,
   BookOpen,
@@ -158,7 +158,7 @@ function TaiLieuPage() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showEmbedPreview, setShowEmbedPreview] = useState<boolean>(false);
   const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
-  const [favoriteDocs, setFavoriteDocs] = useState<string[]>([]);
+  const [favoriteDocs, setFavoriteDocs] = useState<string[]>(() => getLearningState().favoriteDocs);
 
   useEffect(() => {
     return subscribeLearningState((st) => setFavoriteDocs(st.favoriteDocs));
@@ -194,11 +194,11 @@ function TaiLieuPage() {
               <span>Kho tài liệu · Bản đồ dẫn đến một khám phá mới</span>
             </p>
 
-            <h1 className="display-title text-balance text-3xl font-extrabold sm:text-5xl text-foreground">
+            <h1 className="text-balance text-3xl font-extrabold tracking-tight sm:text-5xl text-foreground">
               ĐỌC ĐỂ HIỂU, KHÔNG CHỈ ĐỂ CHÉP
             </h1>
 
-            <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground font-medium sm:text-lg">
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#0f2942] dark:text-[#93c5fd] font-semibold sm:text-lg">
               Mỗi tài liệu là một bản đồ dẫn đến một khám phá mới — tổng hợp lý thuyết bản chất,
               chuyên đề trọng tâm và bộ đề luyện tập Vật lý THPT Tam Giang.
             </p>

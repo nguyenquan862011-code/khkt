@@ -151,8 +151,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
     <div ref={containerRef} className={`relative inline-flex items-center ${className}`}>
       {/* Compact Main Audio Pill */}
       <div
-        className={`flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1 text-xs text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-secondary ${
-          isPlaying ? "ring-1 ring-primary/40 bg-primary/10" : ""
+        className={`flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-[#EDF5ED]/90 transition-all duration-200 hover:border-[#38A875]/40 hover:bg-white/10 ${
+          isPlaying ? "ring-1 ring-[#38A875]/50 bg-[#16845A]/20" : ""
         }`}
       >
         <button
@@ -171,15 +171,15 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               className="flex items-end gap-0.5 h-3.5 w-3.5 pb-0.5 justify-center"
               aria-hidden="true"
             >
-              <span className="w-0.5 bg-primary animate-[pulse_0.8s_ease-in-out_infinite] h-3" />
-              <span className="w-0.5 bg-primary/70 animate-[pulse_0.6s_ease-in-out_infinite_0.2s] h-2" />
-              <span className="w-0.5 bg-primary animate-[pulse_1s_ease-in-out_infinite_0.4s] h-3.5" />
+              <span className="w-0.5 bg-[#C8ED78] animate-[pulse_0.8s_ease-in-out_infinite] h-3" />
+              <span className="w-0.5 bg-[#38A875] animate-[pulse_0.6s_ease-in-out_infinite_0.2s] h-2" />
+              <span className="w-0.5 bg-[#72CF91] animate-[pulse_1s_ease-in-out_infinite_0.4s] h-3.5" />
             </div>
           ) : (
-            <Play className="size-3 text-muted-foreground fill-current" />
+            <Play className="size-3 text-[#EDF5ED]/70 fill-current" />
           )}
 
-          <span className="hidden md:inline max-w-[120px] truncate font-medium text-[11px] text-foreground">
+          <span className="hidden md:inline max-w-[120px] truncate font-medium text-[11px] text-[#EDF5ED]/90">
             {audioState.currentTrack.title}
           </span>
         </button>
@@ -188,10 +188,10 @@ export function AudioController({ className = "" }: AudioControllerProps) {
         <span
           className={`hidden md:inline px-1 py-0.2 text-[9px] font-mono rounded ${
             audioState.currentTrack.isCustom
-              ? "text-primary bg-primary/10"
+              ? "text-[#C8ED78] bg-[#16845A]/50"
               : audioState.currentTrack.isAvailable
-                ? "text-primary bg-primary/10"
-                : "text-amber-700 bg-amber-500/15 dark:text-amber-300"
+                ? "text-[#C8ED78] bg-[#075C40]/50"
+                : "text-amber-300 bg-amber-900/40"
           }`}
         >
           {audioState.currentTrack.isCustom
@@ -208,14 +208,14 @@ export function AudioController({ className = "" }: AudioControllerProps) {
             e.stopPropagation();
             audioManager.toggleMute();
           }}
-          className="text-muted-foreground transition-colors hover:text-foreground"
+          className="text-[#A5B7A8] hover:text-white transition-colors"
           title={audioState.isMuted ? "Bật tiếng" : "Tắt tiếng"}
           aria-label="Tắt hoặc bật tiếng nhanh"
         >
           {audioState.isMuted || audioState.volume === 0 ? (
-            <VolumeX className="size-3 text-destructive" />
+            <VolumeX className="size-3 text-red-400" />
           ) : (
-            <Volume2 className="size-3 text-primary" />
+            <Volume2 className="size-3 text-[#72CF91]" />
           )}
         </button>
 
@@ -223,17 +223,17 @@ export function AudioController({ className = "" }: AudioControllerProps) {
         <button
           type="button"
           onClick={() => setShowPlayerModal(!showPlayerModal)}
-          className="ml-0.5 flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          className="ml-0.5 flex size-5 items-center justify-center rounded text-[#A5B7A8] hover:bg-white/10 hover:text-white transition-colors"
           title="Mở Studio âm thanh & Bộ lọc Playlist"
           aria-label="Mở Studio âm thanh và bộ lọc playlist"
         >
-          <Sliders className="size-3 text-primary" />
+          <Sliders className="size-3 text-[#C8ED78]" />
         </button>
       </div>
 
       {/* Autoplay blocked banner notice */}
       {audioState.autoplayBlocked && (
-        <div className="absolute top-full mt-1.5 right-0 z-50 w-64 rounded-lg bg-secondary border border-amber-500/40 p-2 text-xs text-amber-200 shadow-xl backdrop-blur-md">
+        <div className="absolute top-full mt-1.5 right-0 z-50 w-64 rounded-lg bg-[#15271E] border border-amber-500/40 p-2 text-xs text-amber-200 shadow-xl backdrop-blur-md">
           <div className="flex items-start gap-1.5">
             <AlertCircle className="size-4 shrink-0 text-amber-400 mt-0.5" />
             <div className="flex-1">
@@ -244,7 +244,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               <button
                 type="button"
                 onClick={() => audioManager.play()}
-                className="mt-2 inline-flex items-center gap-1 rounded bg-primary px-2 py-1 text-[11px] font-medium text-white hover:bg-primary transition-colors"
+                className="mt-2 inline-flex items-center gap-1 rounded bg-[#16845A] px-2 py-1 text-[11px] font-medium text-white hover:bg-[#38A875] transition-colors"
               >
                 <Play className="size-2.5 fill-current" />
                 <span>Bật âm thanh ngay</span>
@@ -266,18 +266,18 @@ export function AudioController({ className = "" }: AudioControllerProps) {
 
       {/* EXPANDED POPUP STUDIO & PLAYLIST DIALOG */}
       {showPlayerModal && (
-        <div className="absolute right-0 top-full mt-2 z-50 w-96 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-card/95 border border-border p-3.5 shadow-2xl backdrop-blur-xl text-foreground transition-all">
+        <div className="absolute right-0 top-full mt-2 z-50 w-96 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#0B1511]/95 border border-[#1B3025] p-3.5 shadow-2xl backdrop-blur-xl text-[#EDF5ED] transition-all">
           {/* Header */}
-          <div className="flex items-center justify-between pb-2 border-b border-border">
+          <div className="flex items-center justify-between pb-2 border-b border-[#1B3025]">
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-lg bg-primary/20 border border-primary/30 text-primary">
+              <div className="flex size-7 items-center justify-center rounded-lg bg-[#16845A]/20 border border-[#38A875]/30 text-[#C8ED78]">
                 <Music className="size-3.5" />
               </div>
               <div>
-                <h3 className="text-xs font-semibold text-foreground tracking-wide">
+                <h3 className="text-xs font-semibold text-white tracking-wide">
                   Trường THPT Tam Giang · Audio Studio
                 </h3>
-                <p className="text-[10px] text-muted-foreground">Nhạc mở & tải tệp nhạc cá nhân của bạn</p>
+                <p className="text-[10px] text-[#A5B7A8]">Nhạc mở & tải tệp nhạc cá nhân của bạn</p>
               </div>
             </div>
 
@@ -285,7 +285,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1 rounded-lg bg-primary/25 border border-primary/40 px-2 py-1 text-[10px] font-medium text-primary hover:bg-primary hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#16845A]/25 border border-[#38A875]/40 px-2 py-1 text-[10px] font-medium text-[#C8ED78] hover:bg-[#16845A] hover:text-white transition-colors"
                 title="Đưa tệp nhạc từ máy lên phát ngay"
               >
                 <Upload className="size-3" />
@@ -294,7 +294,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               <button
                 type="button"
                 onClick={() => setShowPlayerModal(false)}
-                className="flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="flex size-7 items-center justify-center rounded-lg text-[#A5B7A8] hover:bg-white/10 hover:text-white transition-colors"
                 aria-label="Đóng"
               >
                 <X className="size-3.5" />
@@ -303,21 +303,21 @@ export function AudioController({ className = "" }: AudioControllerProps) {
           </div>
 
           {uploadStatus && (
-            <div className="mt-2 rounded-lg border border-primary/40 bg-primary/20 px-2.5 py-1.5 text-[11px] text-primary flex items-center gap-1.5">
+            <div className="mt-2 rounded-lg border border-[#38A875]/40 bg-[#16845A]/20 px-2.5 py-1.5 text-[11px] text-[#C8ED78] flex items-center gap-1.5">
               <CheckCircle2 className="size-3.5 shrink-0" />
               <span className="truncate">{uploadStatus}</span>
             </div>
           )}
 
           {/* Navigation Tabs */}
-          <div className="flex items-center gap-1 mt-2.5 bg-secondary p-1 rounded-lg border border-border text-[11px]">
+          <div className="flex items-center gap-1 mt-2.5 bg-[#08110D] p-1 rounded-lg border border-[#1B3025] text-[11px]">
             <button
               type="button"
               onClick={() => setActiveTab("controls")}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1 px-2 rounded-md font-medium transition-colors ${
                 activeTab === "controls"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-[#16845A] text-white shadow-sm"
+                  : "text-[#A5B7A8] hover:text-white"
               }`}
             >
               <Sliders className="size-3" />
@@ -329,8 +329,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               onClick={() => setActiveTab("playlist")}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1 px-2 rounded-md font-medium transition-colors ${
                 activeTab === "playlist"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-[#16845A] text-white shadow-sm"
+                  : "text-[#A5B7A8] hover:text-white"
               }`}
             >
               <ListMusic className="size-3" />
@@ -344,8 +344,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               onClick={() => setActiveTab("licenses")}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1 px-2 rounded-md font-medium transition-colors ${
                 activeTab === "licenses"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "bg-[#16845A] text-white shadow-sm"
+                  : "text-[#A5B7A8] hover:text-white"
               }`}
             >
               <ShieldCheck className="size-3" />
@@ -357,23 +357,23 @@ export function AudioController({ className = "" }: AudioControllerProps) {
           {activeTab === "controls" && (
             <div className="mt-3">
               {/* Current Track Banner */}
-              <div className="rounded-xl bg-secondary/80 border border-border p-3">
+              <div className="rounded-xl bg-[#15271E]/80 border border-[#1B3025] p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded bg-primary/30 px-1.5 py-0.5 text-[9px] font-mono text-primary border border-primary/40">
+                      <span className="rounded bg-[#16845A]/30 px-1.5 py-0.5 text-[9px] font-mono text-[#C8ED78] border border-[#38A875]/40">
                         {audioState.currentTrack.genre}
                       </span>
-                      <span className="rounded bg-card px-1.5 py-0.5 text-[9px] font-mono text-primary border border-border">
+                      <span className="rounded bg-[#0B1511] px-1.5 py-0.5 text-[9px] font-mono text-[#72CF91] border border-[#2B4033]">
                         {audioState.currentTrack.license}
                       </span>
                     </div>
 
-                    <h4 className="mt-1.5 text-sm font-semibold text-foreground truncate">
+                    <h4 className="mt-1.5 text-sm font-semibold text-white truncate">
                       {audioState.currentTrack.title}
                     </h4>
 
-                    <p className="text-[11px] text-muted-foreground truncate mt-0.5">
+                    <p className="text-[11px] text-[#A5B7A8] truncate mt-0.5">
                       {audioState.currentTrack.composer
                         ? `${audioState.currentTrack.composer} • `
                         : ""}
@@ -382,12 +382,12 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                   </div>
 
                   {audioState.currentTrack.isAvailable && audioState.currentTrack.src ? (
-                    <span className="flex items-center gap-1 text-[10px] font-medium text-primary shrink-0 bg-primary/30 px-1.5 py-0.5 rounded border border-primary/30">
+                    <span className="flex items-center gap-1 text-[10px] font-medium text-[#72CF91] shrink-0 bg-[#075C40]/30 px-1.5 py-0.5 rounded border border-[#38A875]/30">
                       <CheckCircle2 className="size-3" />
                       Có tệp hợp lệ
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1 text-[10px] font-medium text-amber-700 dark:text-amber-300 shrink-0 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30">
+                    <span className="flex items-center gap-1 text-[10px] font-medium text-amber-300 shrink-0 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30">
                       <AlertCircle className="size-3" />
                       Chưa có tệp
                     </span>
@@ -395,14 +395,14 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                 </div>
 
                 {/* Source & Attribution Link */}
-                <div className="mt-2 pt-2 border-t border-border/60 flex items-center justify-between text-[10px] text-muted-foreground">
+                <div className="mt-2 pt-2 border-t border-[#1B3025]/60 flex items-center justify-between text-[10px] text-[#A5B7A8]">
                   <span>Nguồn: {audioState.currentTrack.sourceName}</span>
                   {audioState.currentTrack.sourceUrl && (
                     <a
                       href={audioState.currentTrack.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-primary hover:text-primary hover:underline"
+                      className="inline-flex items-center gap-1 text-[#72CF91] hover:text-[#C8ED78] hover:underline"
                     >
                       <span>Xem nguồn</span>
                       <ExternalLink className="size-2.5" />
@@ -412,14 +412,14 @@ export function AudioController({ className = "" }: AudioControllerProps) {
 
                 {/* Attribution Text if required */}
                 {audioState.currentTrack.attribution && (
-                  <p className="mt-1.5 text-[9px] font-mono text-muted-foreground/90 bg-card/80 rounded p-1.5 border border-border leading-relaxed">
+                  <p className="mt-1.5 text-[9px] font-mono text-[#A5B7A8]/90 bg-[#0B1511]/80 rounded p-1.5 border border-[#1B3025] leading-relaxed">
                     {audioState.currentTrack.attribution}
                   </p>
                 )}
 
                 {/* Track Notice (if unverified or fallback) */}
                 {audioState.trackNotice && (
-                  <p className="mt-2 text-[10px] text-amber-700/90 dark:text-amber-300/90 bg-amber-500/10 rounded px-2 py-1.5 border border-amber-500/20 leading-snug">
+                  <p className="mt-2 text-[10px] text-amber-300/90 bg-amber-500/10 rounded px-2 py-1.5 border border-amber-500/20 leading-snug">
                     {audioState.trackNotice}
                   </p>
                 )}
@@ -434,11 +434,11 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                       step="1"
                       value={audioState.currentTime}
                       onChange={handleProgressChange}
-                      className="w-full accent-[#38A875] cursor-pointer h-1.5 bg-card rounded-lg"
+                      className="w-full accent-[#38A875] cursor-pointer h-1.5 bg-[#0B1511] rounded-lg"
                       aria-label="Thanh thời gian"
                     />
                   </div>
-                  <div className="mt-1 flex items-center justify-between text-[10px] font-mono text-muted-foreground">
+                  <div className="mt-1 flex items-center justify-between text-[10px] font-mono text-[#A5B7A8]">
                     <span>{formatTime(audioState.currentTime)}</span>
                     <span>{formatTime(audioState.duration)}</span>
                   </div>
@@ -451,8 +451,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => audioManager.toggleShuffle()}
                     className={`p-1.5 rounded-lg transition-colors ${
                       audioState.isShuffle
-                        ? "text-primary bg-primary/20"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "text-[#C8ED78] bg-[#38A875]/20"
+                        : "text-[#A5B7A8] hover:text-white"
                     }`}
                     title={audioState.isShuffle ? "Xáo trộn: Bật" : "Xáo trộn: Tắt"}
                     aria-label="Chế độ xáo trộn bài"
@@ -464,7 +464,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     <button
                       type="button"
                       onClick={() => audioManager.previous()}
-                      className="flex size-7 items-center justify-center rounded-full bg-white/5 text-foreground hover:bg-white/15 transition-colors"
+                      className="flex size-7 items-center justify-center rounded-full bg-white/5 text-[#EDF5ED] hover:bg-white/15 transition-colors"
                       title="Bài trước"
                       aria-label="Bài trước"
                     >
@@ -474,7 +474,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     <button
                       type="button"
                       onClick={handleToggle}
-                      className="flex size-9 items-center justify-center rounded-full bg-primary text-white shadow-md hover:bg-primary transition-all cursor-pointer"
+                      className="flex size-9 items-center justify-center rounded-full bg-[#16845A] text-white shadow-md hover:bg-[#38A875] transition-all cursor-pointer"
                       title={isPlaying ? "Tạm dừng" : "Phát nhạc"}
                       aria-label={isPlaying ? "Tạm dừng" : "Phát nhạc"}
                     >
@@ -488,7 +488,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     <button
                       type="button"
                       onClick={() => audioManager.next()}
-                      className="flex size-7 items-center justify-center rounded-full bg-white/5 text-foreground hover:bg-white/15 transition-colors"
+                      className="flex size-7 items-center justify-center rounded-full bg-white/5 text-[#EDF5ED] hover:bg-white/15 transition-colors"
                       title="Bài tiếp theo"
                       aria-label="Bài tiếp theo"
                     >
@@ -501,8 +501,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => audioManager.cycleRepeatMode()}
                     className={`p-1.5 rounded-lg transition-colors ${
                       audioState.repeatMode !== "off"
-                        ? "text-primary bg-primary/20"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "text-[#C8ED78] bg-[#38A875]/20"
+                        : "text-[#A5B7A8] hover:text-white"
                     }`}
                     title={`Chế độ lặp: ${
                       audioState.repeatMode === "all"
@@ -523,18 +523,18 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               </div>
 
               {/* Volume Control Row */}
-              <div className="mt-3 flex items-center gap-2.5 rounded-xl bg-secondary/40 border border-border px-3 py-2">
+              <div className="mt-3 flex items-center gap-2.5 rounded-xl bg-[#15271E]/40 border border-[#1B3025] px-3 py-2">
                 <button
                   type="button"
                   onClick={() => audioManager.toggleMute()}
-                  className="text-muted-foreground transition-colors hover:text-foreground"
+                  className="text-[#A5B7A8] hover:text-white transition-colors"
                   title={audioState.isMuted ? "Bật tiếng" : "Tắt tiếng"}
                   aria-label="Bật hoặc tắt tiếng"
                 >
                   {audioState.isMuted || audioState.volume === 0 ? (
                     <VolumeX className="size-4 text-red-400" />
                   ) : (
-                    <Volume2 className="size-4 text-primary" />
+                    <Volume2 className="size-4 text-[#72CF91]" />
                   )}
                 </button>
 
@@ -545,11 +545,11 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                   step="0.02"
                   value={audioState.isMuted ? 0 : audioState.volume}
                   onChange={handleVolumeChange}
-                  className="w-full accent-[#38A875] cursor-pointer h-1.5 bg-card rounded-lg"
+                  className="w-full accent-[#38A875] cursor-pointer h-1.5 bg-[#0B1511] rounded-lg"
                   aria-label="Âm lượng"
                 />
 
-                <span className="font-mono text-[11px] text-primary w-8 text-right font-medium">
+                <span className="font-mono text-[11px] text-[#C8ED78] w-8 text-right font-medium">
                   {audioState.isMuted ? "0%" : `${volumePercent}%`}
                 </span>
               </div>
@@ -562,19 +562,19 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               {/* Upload & Search Bar */}
               <div className="flex items-center gap-1.5">
                 <div className="relative flex-1">
-                  <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#A5B7A8]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Tìm theo tên bài, tác giả, thể loại..."
-                    className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-secondary border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+                    className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-[#08110D] border border-[#1B3025] text-xs text-white placeholder-[#A5B7A8]/60 focus:outline-none focus:border-[#38A875] transition-colors"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#A5B7A8] hover:text-white"
                       aria-label="Xóa từ khóa tìm kiếm"
                     >
                       <X className="size-3" />
@@ -584,7 +584,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-primary transition-colors"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#16845A] px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-[#38A875] transition-colors"
                   title="Chọn tệp MP3 / WAV / M4A / OGG từ thiết bị"
                 >
                   <Upload className="size-3" />
@@ -594,8 +594,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
 
               {/* Status Filter Row */}
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-                  <span className="font-medium flex items-center gap-1 text-primary">
+                <div className="flex items-center justify-between text-[10px] text-[#A5B7A8]">
+                  <span className="font-medium flex items-center gap-1 text-[#C8ED78]">
                     <Filter className="size-2.5" />
                     <span>Trạng thái tệp:</span>
                   </span>
@@ -603,7 +603,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="text-primary hover:text-primary hover:underline text-[10px] flex items-center gap-0.5"
+                      className="text-[#72CF91] hover:text-[#C8ED78] hover:underline text-[10px] flex items-center gap-0.5"
                     >
                       <RotateCcw className="size-2.5" />
                       <span>Đặt lại lọc</span>
@@ -616,8 +616,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => setStatusFilter("all")}
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 transition-colors ${
                       statusFilter === "all"
-                        ? "bg-primary text-white shadow-sm"
-                        : "bg-secondary/60 text-muted-foreground hover:text-foreground border border-border"
+                        ? "bg-[#16845A] text-white shadow-sm"
+                        : "bg-[#15271E]/60 text-[#A5B7A8] hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     Tất cả ({audioState.playlist.length})
@@ -627,8 +627,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => setStatusFilter("available")}
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 flex items-center gap-1 transition-colors ${
                       statusFilter === "available"
-                        ? "bg-primary text-white shadow-sm"
-                        : "bg-secondary/60 text-primary hover:text-foreground border border-border"
+                        ? "bg-[#16845A] text-white shadow-sm"
+                        : "bg-[#15271E]/60 text-[#72CF91] hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     <CheckCircle2 className="size-2.5" />
@@ -640,7 +640,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 flex items-center gap-1 transition-colors ${
                       statusFilter === "unavailable"
                         ? "bg-amber-700/80 text-white shadow-sm"
-                        : "bg-secondary/60 text-amber-700 dark:text-amber-300 hover:text-foreground border border-border"
+                        : "bg-[#15271E]/60 text-amber-300 hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     <AlertCircle className="size-2.5" />
@@ -651,7 +651,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
 
               {/* License Filter Row */}
               <div className="space-y-1">
-                <div className="text-[10px] text-muted-foreground font-medium">
+                <div className="text-[10px] text-[#A5B7A8] font-medium">
                   <span>Giấy phép bản quyền:</span>
                 </div>
                 <div className="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-none text-[10px]">
@@ -660,8 +660,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => setLicenseFilter("all")}
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 transition-colors ${
                       licenseFilter === "all"
-                        ? "bg-primary text-white shadow-sm"
-                        : "bg-secondary/60 text-muted-foreground hover:text-foreground border border-border"
+                        ? "bg-[#16845A] text-white shadow-sm"
+                        : "bg-[#15271E]/60 text-[#A5B7A8] hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     Mọi giấy phép
@@ -671,8 +671,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => setLicenseFilter("cc-by-4.0")}
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 transition-colors ${
                       licenseFilter === "cc-by-4.0"
-                        ? "bg-primary text-white shadow-sm"
-                        : "bg-secondary/60 text-primary hover:text-foreground border border-border"
+                        ? "bg-[#16845A] text-white shadow-sm"
+                        : "bg-[#15271E]/60 text-[#72CF91] hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     CC BY 4.0 ({ccBy4Count})
@@ -682,8 +682,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => setLicenseFilter("cc-by-3.0")}
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 transition-colors ${
                       licenseFilter === "cc-by-3.0"
-                        ? "bg-primary text-white shadow-sm"
-                        : "bg-secondary/60 text-primary hover:text-foreground border border-border"
+                        ? "bg-[#16845A] text-white shadow-sm"
+                        : "bg-[#15271E]/60 text-[#72CF91] hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     CC BY 3.0 ({ccByCount})
@@ -693,8 +693,8 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     onClick={() => setLicenseFilter("public-domain")}
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 transition-colors ${
                       licenseFilter === "public-domain"
-                        ? "bg-primary text-white shadow-sm"
-                        : "bg-secondary/60 text-primary hover:text-foreground border border-border"
+                        ? "bg-[#16845A] text-white shadow-sm"
+                        : "bg-[#15271E]/60 text-[#C8ED78] hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     Public Domain ({publicDomainCount})
@@ -705,7 +705,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                     className={`px-2 py-0.5 rounded-md font-medium shrink-0 transition-colors ${
                       licenseFilter === "unverified"
                         ? "bg-amber-700/80 text-white shadow-sm"
-                        : "bg-secondary/60 text-amber-700 dark:text-amber-300 hover:text-foreground border border-border"
+                        : "bg-[#15271E]/60 text-amber-300 hover:text-white border border-[#1B3025]"
                     }`}
                   >
                     Chưa xác minh ({unverifiedCount})
@@ -714,28 +714,28 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               </div>
 
               {/* Filter result counter */}
-              <div className="flex items-center justify-between px-1 text-[10px] text-muted-foreground">
+              <div className="flex items-center justify-between px-1 text-[10px] text-[#A5B7A8]">
                 <span>
-                  Kết quả: <strong className="text-foreground">{filteredTracks.length}</strong> bài hát
+                  Kết quả: <strong className="text-white">{filteredTracks.length}</strong> bài hát
                 </span>
                 {isFiltered && (
-                  <span className="text-primary font-mono text-[9px]">Đang lọc</span>
+                  <span className="text-[#C8ED78] font-mono text-[9px]">Đang lọc</span>
                 )}
               </div>
 
               {/* Scrollable Tracks List */}
               <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1">
                 {filteredTracks.length === 0 ? (
-                  <div className="rounded-xl bg-secondary border border-border p-4 text-center">
-                    <AlertCircle className="size-5 text-muted-foreground mx-auto mb-1.5" />
-                    <p className="text-xs font-medium text-foreground">Không tìm thấy bài hát</p>
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                  <div className="rounded-xl bg-[#08110D] border border-[#1B3025] p-4 text-center">
+                    <AlertCircle className="size-5 text-[#A5B7A8] mx-auto mb-1.5" />
+                    <p className="text-xs text-white font-medium">Không tìm thấy bài hát</p>
+                    <p className="text-[10px] text-[#A5B7A8] mt-0.5">
                       Thử điều chỉnh từ khóa tìm kiếm hoặc bấm đặt lại bộ lọc.
                     </p>
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md bg-primary text-white hover:bg-primary transition-colors"
+                      className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#16845A] text-white hover:bg-[#38A875] transition-colors"
                     >
                       <RotateCcw className="size-3" />
                       <span>Xem toàn bộ playlist</span>
@@ -752,9 +752,9 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                         className={`w-full flex items-center justify-between rounded-lg p-2 transition-all ${
                           isSelected
                             ? hasValidFile
-                              ? "bg-primary/15 border border-primary/50 text-foreground"
-                              : "bg-amber-500/10 border border-amber-500/40 text-amber-800 dark:text-amber-200"
-                            : "bg-secondary/50 hover:bg-secondary border border-transparent text-foreground/90"
+                              ? "bg-[#16845A]/25 border border-[#38A875]/60 text-white"
+                              : "bg-amber-950/30 border border-amber-600/50 text-amber-100"
+                            : "bg-[#15271E]/50 hover:bg-[#15271E] border border-transparent text-[#EDF5ED]/90"
                         }`}
                       >
                         <button
@@ -763,19 +763,19 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                           className="min-w-0 flex-1 pr-2 text-left"
                         >
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded bg-card px-1.5 py-0.2 text-[9px] font-mono text-primary">
+                            <span className="rounded bg-[#0B1511] px-1.5 py-0.2 text-[9px] font-mono text-[#C8ED78]">
                               {track.isCustom ? "Cá nhân" : track.genre}
                             </span>
                             <span
                               className={`rounded px-1 py-0.2 text-[8px] font-mono border ${
                                 track.isCustom
-                                  ? "bg-primary/40 text-primary border-primary/40"
+                                  ? "bg-[#16845A]/40 text-[#C8ED78] border-[#C8ED78]/40"
                                   : track.licenseType === "public-domain"
-                                    ? "bg-primary/40 text-primary border-primary/30"
+                                    ? "bg-[#075C40]/40 text-[#72CF91] border-[#38A875]/30"
                                     : track.licenseType === "cc-by-3.0" ||
                                         track.licenseType === "cc-by-4.0"
-                                      ? "bg-primary/30 text-primary border-primary/40"
-                                      : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                                      ? "bg-[#16845A]/30 text-[#C8ED78] border-[#38A875]/40"
+                                      : "bg-amber-900/30 text-amber-300 border-amber-600/30"
                               }`}
                             >
                               {track.isCustom
@@ -790,7 +790,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                             </span>
                             <p className="text-xs font-medium truncate">{track.title}</p>
                           </div>
-                          <p className="text-[10px] text-muted-foreground truncate mt-0.5">
+                          <p className="text-[10px] text-[#A5B7A8] truncate mt-0.5">
                             {track.composer ? `${track.composer} • ` : ""}
                             {track.artist}
                             {!hasValidFile && (
@@ -809,12 +809,12 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                           >
                             {hasValidFile ? (
                               isSelected && isPlaying ? (
-                                <span className="flex items-center gap-1 text-primary font-semibold font-mono">
-                                  <span className="size-1.5 rounded-full bg-primary animate-ping" />
+                                <span className="flex items-center gap-1 text-[#C8ED78] font-semibold font-mono">
+                                  <span className="size-1.5 rounded-full bg-[#C8ED78] animate-ping" />
                                   Đang phát
                                 </span>
                               ) : (
-                                <span className="text-primary font-medium bg-primary/30 px-1.5 py-0.5 rounded border border-primary/30">
+                                <span className="text-[#72CF91] font-medium bg-[#075C40]/30 px-1.5 py-0.5 rounded border border-[#38A875]/30">
                                   Phát bài
                                 </span>
                               )
@@ -828,7 +828,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                             <button
                               type="button"
                               onClick={() => void audioManager.removeCustomTrack(track.id)}
-                              className="rounded p-1 text-muted-foreground hover:bg-red-500/20 hover:text-red-300 transition-colors"
+                              className="rounded p-1 text-[#A5B7A8] hover:bg-red-500/20 hover:text-red-300 transition-colors"
                               title="Xóa bài nhạc đã tải lên"
                               aria-label={`Xóa ${track.title}`}
                             >
@@ -848,41 +848,41 @@ export function AudioController({ className = "" }: AudioControllerProps) {
           {activeTab === "licenses" && (
             <div className="mt-3 max-h-72 overflow-y-auto space-y-2.5 pr-1 text-xs">
               {/* Compliance Policy Banner */}
-              <div className="rounded-xl bg-primary/20 border border-primary/30 p-2.5">
-                <div className="flex items-center gap-1.5 text-primary font-semibold text-[11px]">
+              <div className="rounded-xl bg-[#075C40]/20 border border-[#38A875]/30 p-2.5">
+                <div className="flex items-center gap-1.5 text-[#72CF91] font-semibold text-[11px]">
                   <ShieldCheck className="size-3.5" />
                   <span>Chính sách Bản quyền Âm thanh — Trường THPT Tam Giang</span>
                 </div>
-                <p className="mt-1 text-[10px] text-foreground/80 leading-relaxed">
+                <p className="mt-1 text-[10px] text-[#EDF5ED]/80 leading-relaxed">
                   Trường THPT Tam Giang tuân thủ nghiêm ngặt luật sở hữu trí tuệ: chỉ tích hợp các
                   tệp âm thanh có giấy phép tự do phù hợp (Creative Commons CC BY, CC0, Public
                   Domain) hoặc do nền tảng tự khởi tạo. Các tác phẩm chưa xác minh hoặc thuộc bản
                   quyền thương mại độc quyền được bảo toàn trạng thái{" "}
-                  <strong className="text-amber-700 dark:text-amber-300">Chưa có tệp</strong> và không tải tệp trái
+                  <strong className="text-amber-300">Chưa có tệp</strong> và không tải tệp trái
                   phép.
                 </p>
               </div>
 
               {/* Verified Tracks Attribution Details */}
               <div className="space-y-2">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground px-1 font-semibold">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#A5B7A8] px-1 font-semibold">
                   Danh mục tệp âm thanh đã xác minh ({availableTracks.length} bài)
                 </p>
 
                 {availableTracks.map((track) => (
                   <div
                     key={track.id}
-                    className="rounded-lg bg-secondary/60 border border-border p-2.5 space-y-1.5"
+                    className="rounded-lg bg-[#15271E]/60 border border-[#1B3025] p-2.5 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-1.5">
                       <div>
-                        <h5 className="font-semibold text-foreground text-[11px]">{track.title}</h5>
-                        <p className="text-[10px] text-muted-foreground">
+                        <h5 className="font-semibold text-white text-[11px]">{track.title}</h5>
+                        <p className="text-[10px] text-[#A5B7A8]">
                           {track.composer ? `Sáng tác: ${track.composer} | ` : ""}
                           {track.artist}
                         </p>
                       </div>
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-primary/30 text-primary border border-primary/40 shrink-0">
+                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#16845A]/30 text-[#C8ED78] border border-[#38A875]/40 shrink-0">
                         {track.licenseType === "public-domain"
                           ? "Public Domain"
                           : track.licenseType === "cc-by-4.0"
@@ -891,15 +891,15 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                       </span>
                     </div>
 
-                    <div className="text-[10px] space-y-1 text-muted-foreground">
+                    <div className="text-[10px] space-y-1 text-[#A5B7A8]">
                       <p>
-                        <strong className="text-foreground/90">Giấy phép:</strong> {track.license}
+                        <strong className="text-[#EDF5ED]/90">Giấy phép:</strong> {track.license}
                         {track.licenseUrl && (
                           <a
                             href={track.licenseUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 text-primary hover:underline ml-1"
+                            className="inline-flex items-center gap-0.5 text-[#72CF91] hover:underline ml-1"
                           >
                             <span>Xem điều khoản</span>
                             <ExternalLink className="size-2.5" />
@@ -907,14 +907,14 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                         )}
                       </p>
                       <p>
-                        <strong className="text-foreground/90">Nguồn lưu trữ:</strong>{" "}
+                        <strong className="text-[#EDF5ED]/90">Nguồn lưu trữ:</strong>{" "}
                         {track.sourceName}
                         {track.sourceUrl && (
                           <a
                             href={track.sourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 text-primary hover:underline ml-1"
+                            className="inline-flex items-center gap-0.5 text-[#72CF91] hover:underline ml-1"
                           >
                             <span>Tài liệu nguồn</span>
                             <ExternalLink className="size-2.5" />
@@ -922,7 +922,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                         )}
                       </p>
                       {track.attribution && (
-                        <p className="p-1 rounded bg-card font-mono text-[9px] text-primary/90 border border-border">
+                        <p className="p-1 rounded bg-[#0B1511] font-mono text-[9px] text-[#C8ED78]/90 border border-[#1B3025]">
                           {track.attribution}
                         </p>
                       )}
@@ -933,7 +933,7 @@ export function AudioController({ className = "" }: AudioControllerProps) {
               </div>
 
               {/* Unverified / Pending Catalog */}
-              <div className="space-y-2 pt-2 border-t border-border">
+              <div className="space-y-2 pt-2 border-t border-[#1B3025]">
                 <p className="text-[10px] font-mono uppercase tracking-wider text-amber-400 px-1 font-semibold flex items-center gap-1">
                   <AlertCircle className="size-3" />
                   Danh mục chờ thẩm định bản quyền ({unverifiedTracks.length} bài)
@@ -942,16 +942,16 @@ export function AudioController({ className = "" }: AudioControllerProps) {
                 {unverifiedTracks.map((track) => (
                   <div
                     key={track.id}
-                    className="rounded-lg bg-secondary/30 border border-border p-2 text-[10px] space-y-1"
+                    className="rounded-lg bg-[#15271E]/30 border border-[#1B3025] p-2 text-[10px] space-y-1"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-medium text-foreground">{track.title}</span>
-                      <span className="text-amber-700 dark:text-amber-300 bg-amber-500/10 px-1 py-0.2 rounded text-[8px] font-mono border border-amber-500/20">
+                      <span className="font-medium text-white">{track.title}</span>
+                      <span className="text-amber-400 bg-amber-500/10 px-1 py-0.2 rounded text-[8px] font-mono border border-amber-500/20">
                         Chưa có tệp
                       </span>
                     </div>
-                    <p className="text-muted-foreground">Nghệ sĩ: {track.artist}</p>
-                    <p className="text-amber-700/80 dark:text-amber-300/80">{track.note}</p>
+                    <p className="text-[#A5B7A8]">Nghệ sĩ: {track.artist}</p>
+                    <p className="text-amber-300/80">{track.note}</p>
                   </div>
                 ))}
               </div>
@@ -978,14 +978,14 @@ export function AutoplayPromptBanner() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-primary/40 bg-card/95 p-3.5 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
+    <div className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-[#38A875]/40 bg-[#0B1511]/95 p-3.5 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
       <div className="flex items-center gap-3">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary border border-primary/30">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#16845A]/20 text-[#C8ED78] border border-[#38A875]/30">
           <Music className="size-4 animate-bounce" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-foreground">Bật nhạc nền học tập</p>
-          <p className="text-[11px] text-muted-foreground truncate">
+          <p className="text-xs font-semibold text-[#EDF5ED]">Bật nhạc nền học tập</p>
+          <p className="text-[11px] text-[#A5B7A8] truncate">
             {audioState.currentTrack.title} ({audioState.currentTrack.genre})
           </p>
         </div>
@@ -994,7 +994,7 @@ export function AutoplayPromptBanner() {
         <button
           type="button"
           onClick={() => setDismissed(true)}
-          className="rounded px-2.5 py-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+          className="rounded px-2.5 py-1 text-[11px] text-[#A5B7A8] hover:text-white transition-colors"
         >
           Để sau
         </button>
@@ -1004,7 +1004,7 @@ export function AutoplayPromptBanner() {
             audioManager.play();
             setDismissed(true);
           }}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1 text-xs font-medium text-white shadow-sm hover:bg-primary transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#16845A] px-3 py-1 text-xs font-medium text-white shadow-sm hover:bg-[#38A875] transition-colors"
         >
           <Play className="size-3 fill-current" />
           Bật nhạc ngay

@@ -30,7 +30,7 @@ export interface AttemptAnswerInput {
 
 export interface AttemptInput {
   clientId: string;
-  source: "practice" | "lesson" | "experiment";
+  source: "practice" | "lesson" | "vdc" | "experiment";
   title: string;
   grade?: string | null;
   topic?: string | null;
@@ -280,6 +280,9 @@ function diffActivities(prev: LearningState, next: LearningState) {
       ref: id,
       title: id,
     });
+  }
+  for (const id of added(prev.solvedVdcIds, next.solvedVdcIds).slice(0, 5)) {
+    recordActivity({ clientId: `vdc-${id}`.slice(0, 80), type: "vdc_solved", ref: id, title: id });
   }
 }
 

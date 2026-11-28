@@ -52,6 +52,7 @@ const RANGES = [
 const ACTIVITY_LABELS: Record<string, string> = {
   lesson_view: "Xem bài học",
   experiment_done: "Hoàn thành thí nghiệm",
+  vdc_solved: "Giải thử thách VDC",
 };
 
 export function Dashboard() {
@@ -256,8 +257,8 @@ export function Dashboard() {
             })}
           </ul>
           <p className="mt-3 text-xs text-muted-foreground">
-            Thí nghiệm đã hoàn thành: <b>{learning?.completedLabs.length ?? 0}</b> · Bài học đã
-            xem: <b>{learning?.viewedLessons.length ?? 0}</b> · Câu hỏi đã đánh dấu:{" "}
+            Thí nghiệm đã hoàn thành: <b>{learning?.completedLabs.length ?? 0}</b> · Thử thách VDC
+            đã giải: <b>{learning?.solvedVdcIds.length ?? 0}</b> · Câu hỏi đã đánh dấu:{" "}
             <b>{learning?.savedQuestions.length ?? 0}</b>
           </p>
         </Card>

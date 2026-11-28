@@ -131,9 +131,9 @@ export function StudyAssistantDrawer({ open, onClose }: StudyAssistantDrawerProp
                   </div>
                 </div>
                 <div className="rounded-xl border border-border bg-secondary/30 p-3">
-                  <div className="text-[11px] text-muted-foreground">Câu hỏi đã lưu</div>
+                  <div className="text-[11px] text-muted-foreground">Bài VDC đã giải đúng</div>
                   <div className="mt-0.5 font-mono text-xl font-bold text-[#16845A] dark:text-[#C8ED78]">
-                    {state.savedQuestions.length}
+                    {state.solvedVdcIds.length}
                   </div>
                 </div>
                 <div className="rounded-xl border border-border bg-secondary/30 p-3">

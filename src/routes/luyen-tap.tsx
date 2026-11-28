@@ -18,7 +18,7 @@ import {
   LEVEL_LABELS,
   PENDING_LESSONS,
   PRACTICE_SETS,
-  DEEP_ANALYSIS_TYPES,
+  VDC_TYPES,
   countByLevel,
   getSetQuestions,
   type Question,
@@ -578,7 +578,7 @@ function QuestionCard({
         </span>
         {question.deep && (
           <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">
-            {DEEP_ANALYSIS_TYPES[question.deep.type]}
+            {VDC_TYPES[question.deep.type]}
           </span>
         )}
         {question.experiment && (

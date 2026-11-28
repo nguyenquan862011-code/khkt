@@ -3,7 +3,7 @@ import { curriculum } from "@/data/curriculum";
 import {
   LESSON_CATALOG,
   PRACTICE_SETS,
-  DEEP_ANALYSIS_TYPES,
+  VDC_TYPES,
   countByLevel,
   getAllQuestions,
   getSetQuestions,
@@ -80,7 +80,7 @@ describe("Ngân hàng bài tập", () => {
     expect(deep.length).toBeGreaterThanOrEqual(10);
     for (const item of deep) {
       expect(item.level).toBe(4);
-      expect(DEEP_ANALYSIS_TYPES[item.deep!.type]).toBeTruthy();
+      expect(VDC_TYPES[item.deep!.type]).toBeTruthy();
       expect(item.deep!.thinking.length).toBeGreaterThan(20);
       expect(item.deep!.knowledge.length).toBeGreaterThan(5);
       expect(item.deep!.pitfall.length).toBeGreaterThan(10);
