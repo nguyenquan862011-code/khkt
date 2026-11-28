@@ -410,3 +410,82 @@ npm run test                     # 53 tests, expect all pass
 npm run lint                     # expect 0 errors
 npm run build                    # production build (also regenerates routeTree.gen.ts)
 ```
+
+---
+
+# PHẦN C — Kiểm chứng lại toàn bộ (nhánh `arena/d7f8a067-khkt`, 28/11/2026)
+
+Phiên này **không thêm tính năng**. Mục tiêu: dựng lại môi trường từ đầu, đo lại mọi chỉ số trong
+Phần A/B, xác minh các liên kết bài học Chủ đề 1, và ghi bằng chứng chạy preview.
+
+| Mục | Giá trị |
+| --- | --- |
+| Nhánh | `arena/d7f8a067-khkt` (base `9eca36d`, nhánh `main`) |
+| Node / npm | v22.22.3 / 10.9.8 |
+| Cài đặt | `npm ci` — **exit 0**, 528 gói, 13 s (lockfile còn dùng được) |
+
+## 1. Kết quả đo lại
+
+| Kiểm tra | Phần A/B ghi nhận | Phiên này |
+| --- | --- | --- |
+| `npm run build` (`vite build` + nitro) | exit 0 | **exit 0**, ~1,0 s, `.output/server/index.mjs` 45,96 kB |
+| `npm test` (`vitest run`) | 11 file / 74 test (A), 13 file / 101 test (B) | **13 file / 101 test pass**, 18,7 s |
+| `npm run lint` (`eslint .`) | 0 lỗi, 10 cảnh báo | **0 lỗi, 10 cảnh báo** (không đổi, đều là `react-refresh`/`exhaustive-deps` có sẵn) |
+| `npx tsc --noEmit` | 89 (B) → 93 (A) | **90 lỗi** — đều là nợ cũ; không có lỗi ở tệp nào bị sửa trong phiên này |
+| `git status` | — | sạch trước khi đo (không có thay đổi dở dang) |
+
+## 2. Kiểm thử SSR trên dev server (`npm run dev`, cổng 3000, bind 0.0.0.0)
+
+| Route | HTTP | Byte | Ghi chú |
+| --- | --- | --- | --- |
+| `/` | 200 | 208.038 | |
+| `/mo-phong` | 200 | 265.485 | |
+| `/cong-thuc` | 200 | 78.528 | |
+| `/vdc` | 200 | 67.451 | |
+| `/tai-lieu` | 200 | 81.810 | |
+| `/thi-nghiem-kinh-dien` | 200 | 159.997 | |
+| `/thiet-ke-thi-nghiem` | 200 | 49.695 | |
+| `/luyen-tap` | 200 | 47.656 | |
+| `/tai-khoan` | 200 | 36.714 | |
+| `/khong-ton-tai` | 404 | 5.244 | trang 404 đúng |
+| `/api/auth/google` | 404 | 77 | Google OAuth tắt khi chưa cấu hình — đúng thiết kế |
+
+**Chủ đề 1 — 19/19 liên kết bài học trả 200.** Sinh danh sách từ `src/data/curriculum.json`
+(khoá chứa `chu-de-1-gioi-thieu-muc-dich-hoc-tap-mon-vat-ly`, 19 mục thuộc 3 bài), rồi `curl`
+từng đường dẫn `/mo-phong/<khoá>` → **0 lỗi**. Bài `1-ly-thuyet-lam-quen-voi-mon-vat-ly` render
+103.835 byte và có nội dung "Làm quen" (bài duy nhất đã biên soạn nội dung trong
+`src/data/lessons/`).
+
+Yêu cầu máy chủ: `Host`/`Origin` của preview (`https://<port>-<id>.e2b.app`) được chấp nhận —
+`/`, `/luyen-tap` và các asset dev (`/@id/virtual:...`, `/src/styles.css`,
+`/@tanstack-start/styles.css`, `/logo-tamgiang.png`) đều trả 200 khi gửi Host đó.
+
+## 3. Kiểm thử API tài khoản (curl, luồng thật)
+
+1. `POST /api/auth/register` (đúng schema `displayName`) → `ok:true`, có `recoveryCode`.
+   *Lưu ý:* gửi sai khoá `name` → `invalid_name`; trường bắt buộc là **`displayName`**.
+2. `GET /api/auth/me` → đúng người dùng, `lastLoginAt` đã đặt.
+3. `PATCH /api/me/profile` với `grade:"Lớp 10"` → lưu được. Giá trị lớp phải đúng nguyên văn
+   `"Lớp 10" | "Lớp 11" | "Lớp 12"` (gửi `"10"` → `invalid_grade`).
+4. `GET /api/me/{state,attempts,activity,export}` → `ok:true`, dữ liệu rỗng đúng như tài khoản mới.
+5. `GET /api/admin/overview` bằng tài khoản học sinh → `forbidden` (đúng phân quyền).
+6. `POST /api/auth/logout` → `ok:true`.
+
+Các đường dẫn KHÔNG tồn tại (trả `not_found`, không phải lỗi): `/api/me/submissions`,
+`/api/me/progress`, `/api/profile` — tài liệu cũ dễ gây nhầm; tên đúng là `state`, `attempts`,
+`activity`, `profile` (dưới `/api/me`).
+
+## 4. Ghi chú vận hành
+
+- Log dev server có các dòng `Error: aborted ... (status 500)` khi `curl` đóng socket giữa chừng —
+  đây là nhiễu do client huỷ kết nối, không phải lỗi SSR (mọi route ở trên vẫn 200).
+- `node:sqlite` in cảnh báo `ExperimentalWarning` — đã biết, không ảnh hưởng.
+- Chưa chụp được ảnh desktop/điện thoại trong phiên này (sandbox không có Chromium/Playwright);
+  bằng chứng hiện có là số liệu HTTP/SSR ở mục 2.
+
+## 5. Roadmap cập nhật
+
+- [x] Verify all 19 Topic 1 lesson links resolve locally. ← **xong phiên này (19/19 → 200)**
+- [x] Confirm current build and relevant project tests pass. ← **xong phiên này (build + 101 test)**
+- [ ] Import the remaining 18 original Topic 1 lessons (mới có 1 bài biên soạn nội dung).
+- [ ] Finish desktop/phone review evidence and record imported-page limitations.
